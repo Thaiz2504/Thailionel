@@ -7,20 +7,16 @@ import { createServer, request } from 'node:http';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { chromeSandboxArgs, parseChromeDebuggingPort } from './chrome-debugging-port.ts';
+import {
+  chromePathCandidates,
+  chromeSandboxArgs,
+  parseChromeDebuggingPort,
+} from './chrome-debugging-port.ts';
 import { enumerateDays, formatDay, formatMoney, isWeekend, shiftDay } from '../../src/lib/trip-ui.ts';
 import { draftKey } from '../../src/lib/form-draft.ts';
 import { base, tripId, start, end, state, trip, fixture } from './browser-fixture.ts';
 
-const chromePath =
-  process.env.CHROME_PATH ??
-  [
-    'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-    '/usr/bin/chromium',
-    '/usr/bin/google-chrome',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ].find(existsSync);
+const chromePath = process.env.CHROME_PATH ?? chromePathCandidates(process.platform).find(existsSync);
 assert.ok(chromePath, 'Đặt CHROME_PATH tới Chrome/Chromium để chạy kiểm thử trình duyệt.');
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const counts = new Map<string, number>(),

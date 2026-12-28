@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chromeSandboxArgs, parseChromeDebuggingPort } from '../smoke/chrome-debugging-port.ts';
+import {
+  chromePathCandidates,
+  chromeSandboxArgs,
+  parseChromeDebuggingPort,
+} from '../smoke/chrome-debugging-port.ts';
 
 test('waits for a complete valid Chrome DevTools port line', () => {
   assert.equal(parseChromeDebuggingPort(''), undefined);
@@ -17,4 +21,8 @@ test('disables Chrome sandbox only for Linux CI fixture runs', () => {
   assert.deepEqual(chromeSandboxArgs('linux', false), []);
   assert.deepEqual(chromeSandboxArgs('win32', true), []);
   assert.deepEqual(chromeSandboxArgs('darwin', true), []);
+});
+
+test('prefers official Chrome over Chromium on Linux for H.264 fixture video', () => {
+  assert.deepEqual(chromePathCandidates('linux'), ['/usr/bin/google-chrome', '/usr/bin/chromium']);
 });
