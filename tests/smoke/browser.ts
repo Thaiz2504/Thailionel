@@ -889,11 +889,23 @@ try {
       ),
       'Chữ nút video giữ tương phản trên điện thoại ở ' + width + 'px',
     );
+    const navLayout = await evaluate(`(() => {
+      const selectors=['.site-nav .brand','.site-nav .nav-trips','.mobile-menu-toggle'];
+      const boxes=selectors.map(selector=>{
+        const element=document.querySelector(selector), rect=element.getBoundingClientRect();
+        return {selector,left:rect.left,right:rect.right,width:rect.width,height:rect.height,fontSize:getComputedStyle(element).fontSize,text:element.textContent.trim()};
+      });
+      const valid=boxes.every(r=>r.height>=44 && r.left>=0 && r.right<=innerWidth) &&
+        boxes.every((a,i)=>boxes.every((b,j)=>i===j || a.right<=b.left || b.right<=a.left));
+      return {valid,viewport:innerWidth,navWidth:document.querySelector('.site-nav').getBoundingClientRect().width,boxes};
+    })()`);
+    if (!navLayout.valid) {
+      const shot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+      writeFileSync(join(artifacts, 'mobile-nav-' + width + '.png'), Buffer.from(shot.data, 'base64'));
+    }
     assert.ok(
-      await evaluate(
-        `(() => {const boxes=['.site-nav .brand','.site-nav .nav-trips','.mobile-menu-toggle'].map(s=>document.querySelector(s).getBoundingClientRect());return boxes.every(r=>r.height>=44 && r.left>=0 && r.right<=innerWidth) && boxes.every((a,i)=>boxes.every((b,j)=>i===j || a.right<=b.left || b.right<=a.left));})()`,
-      ),
-      'Logo và điều hướng đủ vùng chạm, không chồng nhau ở ' + width + 'px',
+      navLayout.valid,
+      'Logo và điều hướng đủ vùng chạm, không chồng nhau ở ' + width + 'px: ' + JSON.stringify(navLayout),
     );
     assert.ok(
       await evaluate(

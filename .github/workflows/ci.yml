@@ -59,7 +59,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: browser-reports
-          path: .next/browser-artifacts/*.json
+          path: |
+            .next/browser-artifacts/*.json
+            .next/browser-artifacts/mobile-nav-*.png
           retention-days: 7
           if-no-files-found: warn
       - name: Lưu log kiểm tra Chrome
