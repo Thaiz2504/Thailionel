@@ -6,14 +6,15 @@ Bản xuất của tài liệu nằm ở `docs/design/` (`chot-keo-thiet-ke.pdf`
 [Lộ trình 8 giai đoạn](docs/roadmap.md) · [Quy trình phát hành Neon](docs/production.md)
 
 ## Trạng thái
-| Phần | Trạng thái |
-|---|---|
-| Backend R1 (UC-01…11, 15…18) | Có API, kiểm thử đơn vị, ràng buộc DB và kiểm thử tích hợp |
-| Giao diện R1 | Đăng nhập, danh sách và tạo kèo, tham gia qua link, lịch rảnh, bình chọn, chốt và xác nhận tham gia; quản lý link mời, khôi phục phiên, điều chỉnh, đóng và hủy kèo; gỡ thành viên và xóa dữ liệu cá nhân |
-| Kiểm thử khói trên Next.js | Có kịch bản cho các trang và API chính với PostgreSQL và dịch vụ xác thực giả lập |
-| CI GitHub Actions | Đã viết, **chưa từng chạy trên GitHub** |
-| R2 (UC-12…14: khoản chi, số dư, ghi nhận trả tiền) | Tab **Chi phí**, API và ca kiểm thử tích hợp. Dùng các bảng trong migration `0001_init.sql`. |
-| Cấu hình hiện hành | Neon PostgreSQL và Better Auth. [Kiểm tra trước khi triển khai](docs/production.md) |
+
+| Phần                                               | Trạng thái                                                                                                                                                                                                |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend R1 (UC-01…11, 15…18)                       | Có API, kiểm thử đơn vị, ràng buộc DB và kiểm thử tích hợp                                                                                                                                                |
+| Giao diện R1                                       | Đăng nhập, danh sách và tạo kèo, tham gia qua link, lịch rảnh, bình chọn, chốt và xác nhận tham gia; quản lý link mời, khôi phục phiên, điều chỉnh, đóng và hủy kèo; gỡ thành viên và xóa dữ liệu cá nhân |
+| Kiểm thử khói trên Next.js                         | Có kịch bản cho các trang và API chính với PostgreSQL và dịch vụ xác thực giả lập                                                                                                                         |
+| CI GitHub Actions                                  | Chạy format, kiểm tra skill, lint, TypeScript, unit, PostgreSQL, integration, build, smoke, Chrome và các trình duyệt engine. [Xem các lượt chạy](https://github.com/Thaiz2504/Thailionel/actions).       |
+| R2 (UC-12…14: khoản chi, số dư, ghi nhận trả tiền) | Tab **Chi phí**, API và ca kiểm thử tích hợp. Dùng các bảng trong migration `0001_init.sql`.                                                                                                              |
+| Cấu hình hiện hành                                 | Neon PostgreSQL và Better Auth. [Kiểm tra trước khi triển khai](docs/production.md)                                                                                                                       |
 
 ## Chạy nhanh
 
@@ -39,7 +40,7 @@ Các hiệu ứng tương tác trang chủ tiếp tục dùng GSAP: **Flip** gi�
 
 **Chuyển động GSAP:** đã cài bộ [skill chính thức của GreenSock](https://github.com/greensock/gsap-skills) vào `.agents/skills/gsap-*` cùng thư viện `gsap` và `@gsap/react`. Đèn ở từng ô mật khẩu dùng `quickTo` để làm mượt tia sáng; bật để hiện nội dung ô đó và tắt để che lại; trang chủ dùng timeline cho phần mở đầu và ScrollTrigger cho các phần hiện khi cuộn, ảnh biển và ảnh hành trình. Parallax chỉ chạy trên màn hình rộng; chế độ giảm chuyển động và nút **Dừng hiệu ứng** gỡ chuyển động GSAP và hiện đầy đủ nội dung. Các hook có phạm vi phần tử và dọn timeline/ScrollTrigger khi rời trang. Khi danh sách ý tưởng, bảng so sánh hoặc nội dung mở rộng đổi chiều cao, vị trí cuộn được tính lại có trì hoãn để tránh tính liên tục.
 
-**Đăng nhập/đăng ký** dùng email và mật khẩu, có nhập lại mật khẩu khi đăng ký, hiện/ẩn mật khẩu và **Quên mật khẩu**. Khôi phục mật khẩu và **Dùng mã email** chỉ xuất hiện khi đã cấu hình gửi thư. Giữ bố cục hai cột và hiệu ứng đèn soi mật khẩu: bật để xem ký tự đã nhập, tắt để che lại; mỗi ô có đèn riêng, tự che khi gửi biểu mẫu hoặc chuyển sang tab khác; điện thoại dùng bố cục một cột. Mật khẩu do Supabase Auth xử lý, không lưu ở bảng ứng dụng hay localStorage/sessionStorage. Tài khoản cũ chỉ dùng mã email có thể chọn **Quên mật khẩu** để đặt mật khẩu lần đầu. Xác nhận email/khôi phục giữ đích `next` nội bộ, để tiếp tục đúng kèo hoặc ý tưởng đã chọn.
+**Đăng nhập/đăng ký** dùng email và mật khẩu, có nhập lại mật khẩu khi đăng ký, hiện/ẩn mật khẩu và **Quên mật khẩu**. Khôi phục mật khẩu và **Dùng mã email** chỉ xuất hiện khi đã cấu hình gửi thư. Giữ bố cục hai cột và hiệu ứng đèn soi mật khẩu: bật để xem ký tự đã nhập, tắt để che lại; mỗi ô có đèn riêng, tự che khi gửi biểu mẫu hoặc chuyển sang tab khác; điện thoại dùng bố cục một cột. Better Auth xử lý thông tin xác thực trên PostgreSQL; mật khẩu không lưu trong bảng nghiệp vụ hoặc localStorage/sessionStorage. Tài khoản cũ chỉ dùng mã email có thể chọn **Quên mật khẩu** để đặt mật khẩu lần đầu. Xác nhận email/khôi phục giữ đích `next` nội bộ, để tiếp tục đúng kèo hoặc ý tưởng đã chọn.
 
 **Hành trang của bạn** xuất hiện khi chuyến đi đã chốt và bạn chưa rút khỏi chuyến đi. Danh sách chuẩn bị cá nhân hỗ trợ đánh dấu hoàn thành, thêm/xóa việc (tối đa 30 việc, mỗi việc 120 ký tự), bổ sung đồ đi biển, đặt lại có xác nhận và tải tệp `.txt`. Dữ liệu lưu bằng `sessionStorage`, tách theo kèo, thành viên và phương án chốt; không đồng bộ với người khác hoặc thiết bị khác. Đóng phiên có thể làm mất bản lưu, nên có thể tải tệp để giữ lại. Lưu trữ bị chặn thì danh sách vẫn dùng được trên trang hiện tại và có thông báo. Bản lưu được dọn cùng nháp khi đăng xuất/xóa tài khoản hoặc xóa hồ sơ tương ứng. Không hiển thị mục chuẩn bị khi kèo đóng/hủy hoặc bạn đã rút; tệp đã tải không tự cập nhật theo kế hoạch.
 
@@ -89,10 +90,12 @@ npm ci
 cp .env.example .env.local     # điền các biến, xem file
 npm run dev                    # http://localhost:3000
 ```
+
 Cơ sở dữ liệu: chạy `supabase/migrations/*.sql` theo thứ tự trên PostgreSQL trống trên Neon. Migration `0004_neon_auth.sql` thêm bảng Better Auth, không sửa kèo hoặc dữ liệu hiện có.
 
 Đã chuyển cấu hình cục bộ sang **Neon Free**, giữ UUID và hash mật khẩu Supabase cũ: [hướng dẫn và trạng thái chuyển dữ liệu](docs/neon-migration.md), [biên bản ngày 13/12/2026](docs/neon-cutover-2026-12-13.md). Chế độ Neon dùng Better Auth trong ứng dụng, hiện đăng ký mật khẩu dùng ngay không cần xác nhận email; các lựa chọn gửi email chỉ hiện khi đã cấu hình mail. Nguồn Supabase và backup được giữ lại.
 Trên Windows PowerShell, thay lệnh `cp` bằng `Copy-Item .env.example .env.local` và dùng `npm.cmd` nếu PowerShell chặn `npm.ps1`. Chạy các kiểm thử DB, tích hợp và smoke từ Linux/WSL vì chúng dùng tập lệnh dựng PostgreSQL cho Linux.
+
 ### Kiểm tra trước khi phát hành
 
 Trên máy đã cài các gói phụ thuộc và Chrome, chạy lệnh sau tại thư mục gốc. Trên PowerShell có thể dùng `npm.cmd run verify`.
@@ -101,7 +104,7 @@ Trên máy đã cài các gói phụ thuộc và Chrome, chạy lệnh sau tại
 npm run verify
 ```
 
-Lệnh lần lượt kiểm tra định dạng, ESLint, kiểu TypeScript, chạy kiểm thử đơn vị, tạo bản production và kiểm tra thao tác trên Chrome với dữ liệu mẫu. Quy trình dừng ở bước đầu tiên gặp lỗi. Nếu đang chạy `npm run start`, hãy khởi động lại máy chủ sau khi dựng để dùng đúng bản mới.
+Lệnh lần lượt kiểm tra định dạng, lock của skill, ESLint, kiểu TypeScript, kiểm thử đơn vị, build production và thao tác trên Chrome với dữ liệu mẫu. Quy trình dừng ở bước đầu tiên gặp lỗi. CI GitHub còn chạy kiểm tra PostgreSQL, tích hợp và smoke riêng. Nếu đang chạy `npm run start`, hãy khởi động lại máy chủ sau khi dựng để dùng đúng bản mới.
 
 ### Đọc báo cáo trình duyệt
 
@@ -136,6 +139,7 @@ Xem [hướng dẫn phát hành](docs/production.md). Chạy `npm run check:rele
 <summary>Tham khảo hệ thống cũ dùng Supabase</summary>
 
 Bộ test chỉ dùng Supabase giả viết theo hiểu biết của tôi về REST của GoTrue. Chưa có gì chứng minh nó khớp bản thật. Làm theo thứ tự:
+
 1. Tạo project Supabase, chạy lần lượt ba migration `0001_init.sql`, `0002_rate_limits.sql` và `0003_maintenance.sql` trong SQL Editor, rồi điền `.env.local`. `SUPABASE_SECRET_KEY` chỉ ở server, không đặt tên `NEXT_PUBLIC_*`.
 2. Authentication → URL Configuration: đặt **Site URL** là `APP_ORIGIN`. Ở môi trường chạy thử trên máy, thêm `http://127.0.0.1:3000/auth/callback**` vào **Redirect URLs** để nhận liên kết có tham số `next`.
 3. Authentication → Email Templates → **Magic Link** và **Confirm signup**: dùng liên kết `{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email` và thêm `<p>Mã xác nhận Chốt Kèo: <strong>{{ .Token }}</strong></p>` vào nội dung email. Nếu mẫu đã trỏ đúng `/auth/callback`, có thể giữ liên kết đó và chỉ thêm đoạn hiển thị mã. Chỉ email mới gửi có mã theo mẫu đã cập nhật.
@@ -144,6 +148,7 @@ Bộ test chỉ dùng Supabase giả viết theo hiểu biết của tôi về R
 6. Nếu một cuộc gọi tới Supabase trả khác dự kiến, chỉnh trong `src/server/auth/supabase.ts` (một file duy nhất) và sửa `tests/unit/supabase.test.ts` cho khớp.
 
 ### Triển khai cũ dùng Supabase
+
 1. Supabase: chạy 3 file migration; lấy `DATABASE_URL` ở dạng **Transaction pooler** (serverless mở nhiều kết nối ngắn); bật các cấu hình ở mục "Thử với Supabase thật".
 2. Vercel: import repo, đặt đủ biến môi trường trong `.env.example`, `APP_ORIGIN` là địa chỉ chính thức (https, không `/` cuối). Đổi `APP_ORIGIN` khi đổi tên miền, nếu không mọi yêu cầu ghi bị 403.
 3. Kiểm tra sau khi lên: `GET /api/health` trả `{ "ok": true }`.
@@ -156,6 +161,7 @@ Bộ test chỉ dùng Supabase giả viết theo hiểu biết của tôi về R
 </details>
 
 ## Cấu trúc
+
 ```
 src/app/            Lớp bọc Next.js, KHÔNG chứa nghiệp vụ (trang, /api/[...path], /auth/callback)
 src/lib/            Bộ gọi API cho giao diện (ApiError theo mã lỗi, khóa idempotency)
@@ -169,9 +175,11 @@ supabase/migrations/  Schema PostgreSQL
 tests/{unit,db,integration,smoke}   Xem mục Kiểm thử
 docs/API.md         Sinh tự động từ bảng route
 ```
+
 Mỗi thao tác ghi đi đúng một đường: guard → resolveActor → mở giao dịch → khóa dòng kèo (`SELECT … FOR UPDATE`) → đọc lại phiên/hồ sơ → chính sách → quy tắc miền → ghi → nhật ký (cùng giao dịch) → commit.
 
 ## Cách thêm một use case (thứ tự bắt buộc để khỏi lệch tài liệu)
+
 1. Sửa PRD/BR rồi đặc tả Use Case trong tài liệu thiết kế (kèm Activity/DFD nếu luồng đổi). Chưa viết code khi tài liệu chưa đổi.
 2. Nếu cần bảng/cột mới: thêm migration **mới** `supabase/migrations/000N_*.sql` (không sửa file cũ) và ràng buộc kiểm tra trong `tests/db/constraints.sql`.
 3. Schema đầu vào: `src/shared/schemas/<tên>.ts` (zod `.strict()`).
@@ -181,19 +189,20 @@ Mỗi thao tác ghi đi đúng một đường: guard → resolveActor → mở 
 7. `npm test`. Với thay đổi bảo mật hoặc đồng thời, tự phá thử vài chỗ (đảo điều kiện, bỏ khóa) để xem test có đỏ không: test không đỏ nghĩa là test chưa bảo vệ gì.
 
 ## Kết quả kiểm thử
-Đợt nâng cấp gần nhất: **125 unit test**, TypeScript, build production và **8 nhóm luồng trên Chrome thật với API fixture** đều đạt. Kiểm thử trình duyệt kiểm tra lịch nhóm, tệp ICS/CSV, sao chép thủ công, khôi phục nháp sau tải lại, cập nhật mỗi 15 giây và tạm dừng khi đang sửa, dọn nháp khi xóa dữ liệu và trình duyệt chặn lưu trữ. Luồng khoản chi kiểm tra chia riêng, chặn sai tổng, giữ phần chia khi sửa/khôi phục, CSV và số dư tương ứng. Kiểm tra thêm nhắc việc sau thao tác, hạn đã qua, thẻ chi phí cá nhân, bộ lọc khoản chờ/lịch sử và bố cục 390px. Đã bổ sung kiểm thử tích hợp về quyền xem lịch sử và chia tiền riêng; chưa chạy lại bộ DB/tích hợp/smoke trong đợt này: WSL không có Node/PostgreSQL, Docker daemon không hoạt động. Supabase thật và CI GitHub vẫn chưa được kiểm chứng.
 
-Kết quả ghi nhận trước đợt rà soát này: 33 unit, các ràng buộc DB, 117 tích hợp (gồm 21 test UC-01/phiên/đăng xuất/xóa tài khoản qua HTTP và 3 test dọn dữ liệu), 1 kiểm thử khói trên `next start` thật — đều qua.
-Kiểm tra đột biến (phá cố ý rồi xem test có đỏ): 69 chỗ ở các bước 2–5, UC-01 và hàm dọn dữ liệu — test đỏ ở tất cả, trừ 2 đột biến tương đương ở `safeNext.ts` (kiểm tra `//` và `\` thừa vì kiểm tra origin sau khi parse URL đã chặn; giữ làm lớp phòng thủ kép).
-Lỗi thật mà test đã bắt trong lúc viết: SQL ẩn danh dùng một tham số với hai kiểu; kèo không tồn tại trả 404 còn kèo có thật trả 401 (dò được kèo nào tồn tại); email có khoảng trắng đầu/cuối bị từ chối.
+Trên Windows, `npm run verify` kiểm tra format, skill lock, lint, TypeScript, **138 unit test**, build production và Chrome fixture; browser suite bao phủ **8 nhóm luồng, 147 kiểm tra bố cục và 8 lượt axe**. CI bổ sung kiểm tra PostgreSQL và integration. Harness Chrome đợi cổng DevTools hoàn chỉnh trước khi kết nối để tránh đọc tệp lúc Chrome còn đang ghi.
 
-## Chưa chắc / cần biết
-- Chưa chạy trên Supabase thật và chưa chạy CI trên GitHub.
+## Chưa xác minh trước khi phát hành
+
+- Cần xác nhận lượt CI Ubuntu sau thay đổi readiness của Chrome DevTools trước khi coi cổng phát hành đã đạt.
+- Chưa xác minh staging/production bằng tài khoản thử, nhà cung cấp email và miền triển khai thực tế.
 - Các giả định về người dùng (tổ chức viên đăng nhập bằng email, thành viên không tài khoản, tối đa 30 người) chưa kiểm chứng với người thật.
 - Xác minh số proxy tin cậy và thử chính sách CSP trên tên miền phát hành. Xem [hướng dẫn vận hành](docs/production.md).
 
 ## Quyết định khi code mà tài liệu thiết kế chưa nói rõ
+
 Đã đưa vào tab 6 của tài liệu (mục "Quyết định khi code"). Bốn quyết định cần chủ dự án chốt: 7, 10, 20, 22 (22 đã có code tạm thời, chưa có trong đặc tả).
+
 1. `trips.version` tăng mỗi khi kèo đổi trạng thái hoặc hạn (mở bầu, chốt), không tăng khi đổi link mời. UC-18 sẽ dựa vào đây.
 2. Chốt: khi mọi phiếu đều là "không đi được" thì mọi phương án cùng 0 phiếu và cùng được coi là nhiều nhất (không đòi cờ NOT_TOP).
 3. ERR_CONFIRM_REQUIRED của UC-10 trả `details.reasons` là toàn bộ lý do đang áp dụng (EARLY, NOT_TOP) và bản đếm phiếu hiện tại, để giao diện gửi lại đủ cờ một lần.
@@ -226,7 +235,9 @@ Lỗi thật mà test đã bắt trong lúc viết: SQL ẩn danh dùng một th
 27. `GET /api/health` chỉ chạy `select 1`, không lộ thông tin.
 
 ## Quy ước
+
 Mỗi thao tác ghi: guard → resolveActor → mở giao dịch → khóa dòng kèo → đọc lại phiên/hồ sơ → chính sách → quy tắc miền → ghi → nhật ký (cùng giao dịch) → commit.
 
 ## Biến môi trường
+
 Xem `.env.example` (có chú thích từng biến).

@@ -7,6 +7,7 @@ import { createServer, request } from 'node:http';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { parseChromeDebuggingPort } from './chrome-debugging-port.ts';
 import { enumerateDays, formatDay, formatMoney, isWeekend, shiftDay } from '../../src/lib/trip-ui.ts';
 import { draftKey } from '../../src/lib/form-draft.ts';
 import { base, tripId, start, end, state, trip, fixture } from './browser-fixture.ts';
@@ -122,12 +123,18 @@ try {
     if (next.exitCode !== null || i === 99) throw new Error('Next không khởi động: ' + nextLog);
     await pause(100);
   }
-  for (let i = 0; !existsSync(join(profile, 'DevToolsActivePort')); i++) {
+  const debuggingPortPath = join(profile, 'DevToolsActivePort');
+  let port: number | undefined;
+  for (let i = 0; i < 100 && port === undefined; i++) {
+    if (existsSync(debuggingPortPath)) {
+      port = parseChromeDebuggingPort(readFileSync(debuggingPortPath, 'utf8'));
+    }
+    if (port !== undefined) break;
     if (chrome.exitCode !== null) throw new Error('Trình duyệt đã thoát với mã ' + chrome.exitCode);
-    if (i > 100) throw new Error('Chrome không khởi động.');
+    if (i === 99) throw new Error('Chrome không khởi động cổng DevTools.');
     await pause(100);
   }
-  const port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+  assert.ok(port, 'Chrome không ghi cổng DevTools hợp lệ.');
   const targets = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()) as {
     type: string;
     webSocketDebuggerUrl: string;
