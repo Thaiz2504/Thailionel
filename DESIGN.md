@@ -21,14 +21,14 @@
 
 ## Phối hợp sáu bộ hướng dẫn và nguồn giao diện
 
-| Bộ | Trách nhiệm | Tránh |
-| --- | --- | --- |
-| Taste (`design-taste-frontend`) | Bố cục, thứ bậc chữ, ảnh, tương phản, căn lề và kiểm tra trình duyệt. | Thay toàn bộ ứng dụng bằng starter; áp quy tắc chiều cao trang giới thiệu lên danh sách và biểu mẫu. |
-| Emil (`emil-design-eng`, `mobile-native`, `review-animations`, `interrupt-ui`, `animation-performance`) | Phản hồi nhấn, tốc độ, thao tác bàn phím, cảm ứng, ngắt hiệu ứng. | Thêm hiệu ứng cho thao tác thường xuyên hoặc thêm thư viện chuyển động thứ hai. |
-| GSAP | Timeline, Flip, ScrollTrigger, ScrollTo, DrawSVG và tia đèn; ref, scope, cleanup cho React. | Hai bộ điều khiển cùng ghi `transform` vào một phần tử. |
-| Impeccable | Kiểm tra cả luồng tác vụ, trạng thái tải/lỗi/rỗng, khả năng truy cập và giao diện đã dựng. | Thay bản sắc hiện có trong một đợt hoàn thiện chi tiết. |
-| Unslop | Giảm chi tiết cạnh tranh, thống nhất nhịp chữ và khoảng cách; ưu tiên nội dung thật. | Áp một mẫu dashboard mới hoặc bỏ cảnh biển, đèn mật khẩu đã được chọn. |
-| ThreeUI Community | Nguồn Modern Toggle và Lumen CTA đã điều chỉnh cho CSS/HTML hiện có. | Thêm Three.js hoặc WebGL chỉ để dùng công tắc và nút. |
+| Bộ                                                              | Trách nhiệm                                                                                 | Tránh                                                                                                |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Taste (`design-taste-frontend`)                                 | Bố cục, thứ bậc chữ, ảnh, tương phản, căn lề và kiểm tra trình duyệt.                       | Thay toàn bộ ứng dụng bằng starter; áp quy tắc chiều cao trang giới thiệu lên danh sách và biểu mẫu. |
+| Emil (`emil-design-eng`, `improve-animations`, `mobile-native`) | Phản hồi nhấn, tốc độ, thao tác bàn phím, cảm ứng, ngắt hiệu ứng.                           | Thêm hiệu ứng cho thao tác thường xuyên hoặc thêm thư viện chuyển động thứ hai.                      |
+| GSAP                                                            | Timeline, Flip, ScrollTrigger, ScrollTo, DrawSVG và tia đèn; ref, scope, cleanup cho React. | Hai bộ điều khiển cùng ghi `transform` vào một phần tử.                                              |
+| Impeccable                                                      | Kiểm tra cả luồng tác vụ, trạng thái tải/lỗi/rỗng, khả năng truy cập và giao diện đã dựng.  | Thay bản sắc hiện có trong một đợt hoàn thiện chi tiết.                                              |
+| Unslop                                                          | Giảm chi tiết cạnh tranh, thống nhất nhịp chữ và khoảng cách; ưu tiên nội dung thật.        | Áp một mẫu dashboard mới hoặc bỏ cảnh biển, đèn mật khẩu đã được chọn.                               |
+| ThreeUI Community                                               | Nguồn Modern Toggle và Lumen CTA đã điều chỉnh cho CSS/HTML hiện có.                        | Thêm Three.js hoặc WebGL chỉ để dùng công tắc và nút.                                                |
 
 ThreeUI là nguồn thành phần có giấy phép trong `docs/THREEUI-LICENSE.txt`, không phải một `SKILL.md` được cài riêng. Unslop của Damir Sokolovsky (@heydamir), giấy phép CC BY 4.0; hướng dẫn tại `.agents/skills/unslop/SKILL.md`.
 
@@ -127,7 +127,6 @@ Nguồn: [Emil](https://github.com/emilkowalski/skills), [Taste](https://github.
 - Emil: mở xác nhận dữ liệu đưa focus vào ô XOA có mô tả tác động cho trình đọc màn hình; quay lại trả focus về nút mở. Xác nhận quản lý kèo focus vào nhóm nội dung, không vào nút thực hiện. Khi nút cũ bị tháo khỏi DOM, tìm lại nút theo loại thao tác để trả focus đúng.
 - GSAP: tiếp tục dùng AppMotion/Notice cho lớp giới thiệu và phản hồi hiện có. Không thêm tween làm chậm việc đọc lỗi hoặc thay đổi điều kiện của nút xóa/đóng/hủy. Tương tác bàn phím và trạng thái giảm chuyển động giữ phản hồi tức thì.
 - Error boundary theo Next.js đang cài dùng retry để tải lại nội dung; không hiển thị error.message/digest. Trang không tìm thấy giữ HTTP 404/noindex. Không tự thực hiện hành động khi mở màn hình xác nhận, không đổi API hoặc phân quyền.
-
 
 ## Rà soát giao diện ngày 14/12/2026
 

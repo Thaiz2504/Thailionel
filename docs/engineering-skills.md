@@ -17,7 +17,7 @@ Không cài lại các bộ hiện có hoặc nhập một starter mới thay �
 
 ## Mười hai skills mới đã cài
 
-Các thư mục nằm trong `.agents/skills`. Phiên bản nguồn, đường dẫn, giấy phép và SHA-256 của SKILL.md nằm trong [agent-skills.lock.json](agent-skills.lock.json).
+Các thư mục nằm trong `.agents/skills`. Phiên bản nguồn, đường dẫn, giấy phép, số tệp đối chiếu và SHA-256 của `SKILL.md` cho toàn bộ skill đang cài nằm trong [agent-skills.lock.json](agent-skills.lock.json). `npm run check:skills` xác nhận danh mục, frontmatter, hash và số tệp.
 
 | Thư mục | Nguồn | Khi áp dụng |
 | --- | --- | --- |
@@ -63,13 +63,25 @@ Log HTTP hiện là JSON có request ID trả trong header, route được chu�
 - Giữ UPSTREAM-LICENSE cho những repository có LICENSE, và UPSTREAM-SOURCE.txt trong từng thư mục.
 - Vercel khai báo MIT trong frontmatter và README ở revision được chọn nhưng không có tệp LICENSE riêng. Ghi rõ tình trạng đó trong notice; không tự tạo thông tin bản quyền thay cho upstream.
 - Trail of Bits dùng CC BY-SA 4.0; giữ attribution và giấy phép khi phân phối skills. Giấy phép này thuộc các tài liệu skill được sao chép, không được dùng để suy diễn rằng toàn bộ mã Chốt Kèo đã được đổi giấy phép.
+- License text của các bộ có tệp riêng nằm trong `.agents/skills/*LICENSE*`; Unslop dùng CC BY 4.0 và giữ nguyên license cùng attribution.
 
-## Phạm vi của 28 thư mục kỹ năng
+## Cập nhật upstream ngày 2026-12-28
+
+| Nhóm | Cập nhật |
+| --- | --- |
+| Taste | Đồng bộ lên 2.6 từ commit được pin trong lockfile; giữ bản sắc ứng dụng qua `DESIGN.md`, không dùng các mặc định landing page áp cho mọi dự án. |
+| Emil | Đồng bộ `emil-design-eng` và `mobile-native`; thay ba skill đã upstream gộp (`animation-performance`, `interrupt-ui`, `review-animations`) bằng `improve-animations`. |
+| GSAP | Đối chiếu cả tám skill với commit nguồn; nội dung không đổi, thêm khóa SHA/file count cho provenance. |
+| Impeccable, Unslop | Đồng bộ về commit nguồn đã pin; giữ license và attribution riêng. Bỏ hook Claude-only khỏi Taste frontmatter trong bản Codex; gate vẫn chạy thủ công theo hướng dẫn. |
+
+Upstream Emil đã gộp ba skill cũ vào `improve-animations`; danh mục không giữ bản sao lỗi thời. Hiện có 26 skill, mỗi thư mục đều có một entry trong lockfile.
+
+## Phạm vi của 26 thư mục kỹ năng
 
 | Nhóm | Thư mục | Dấu vết trong dự án |
 | --- | --- | --- |
 | Giao diện (3) | impeccable, design-taste-frontend, unslop | DESIGN.md, kiểm tra căn lề, cỡ chữ, công tắc và tên nút trong browser.ts. |
-| Tương tác (5) | emil-design-eng, mobile-native, animation-performance, interrupt-ui, review-animations | Menu cảm ứng, Escape, trả focus, ngắt cuộn, chuyển tab và giảm chuyển động. |
+| Tương tác (3) | emil-design-eng, improve-animations, mobile-native | Menu cảm ứng, Escape, trả focus, ngắt cuộn, chuyển tab và giảm chuyển động. |
 | Chuyển động React (6) | gsap-core, gsap-react, gsap-timeline, gsap-utils, gsap-plugins, gsap-performance | HomeMotion, ComparisonViewport và useListMotion quản lý timeline, giới hạn vị trí cuộn, Flip và thu hồi hiệu ứng. |
 | Hướng dẫn có điều kiện (2) | gsap-frameworks, gsap-scrolltrigger | Dành cho framework ngoài React hoặc chức năng dùng ScrollTrigger. Dự án hiện dùng React và không nhập ScrollTrigger. |
 | Thành phần (2) | react-best-practices, composition-patterns | WebVitals là thành phần riêng với callback ổn định, layout giữ phía máy chủ. |

@@ -25,6 +25,8 @@ jobs:
           sudo apt-get install -y -qq postgresql postgresql-client
           ls /usr/lib/postgresql/
       - run: npm run format:check
+      - name: Kiểm tra danh mục skill và nguồn khóa
+        run: npm run check:skills
       - run: npm run lint
       - name: Kiểm tra TypeScript
         run: npm run typecheck
