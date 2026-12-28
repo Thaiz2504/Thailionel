@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "installedOn": "2026-12-27",
+  "destination": ".agents/skills",
+  "skills": [
+    {
+      "directory": "react-best-practices",
+      "repository": "vercel-labs/agent-skills",
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills/react-best-practices",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices",
+      "filesVerified": 76,
+      "skillSha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5"
+    },
+    {
+      "directory": "composition-patterns",
+      "repository": "vercel-labs/agent-skills",
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills/composition-patterns",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns",
+      "filesVerified": 14,
+      "skillSha256": "bb3fd3c7778f65e40abcdb4eebac909ea563e72ad30dd7fa28e655c45d64113b"
+    },
+    {
+      "directory": "systematic-debugging",
+      "repository": "obra/superpowers",
+      "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/systematic-debugging",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging",
+      "filesVerified": 6,
+      "skillSha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+    },
+    {
+      "directory": "test-driven-development",
+      "repository": "obra/superpowers",
+      "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/test-driven-development",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development",
+      "filesVerified": 2,
+      "skillSha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+    },
+    {
+      "directory": "verification-before-completion",
+      "repository": "obra/superpowers",
+      "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/verification-before-completion",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion",
+      "filesVerified": 1,
+      "skillSha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+    },
+    {
+      "directory": "playwright-cli",
+      "repository": "microsoft/playwright-cli",
+      "revision": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "path": "skills/playwright-cli",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/microsoft/playwright-cli/tree/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skills/playwright-cli",
+      "filesVerified": 11,
+      "skillSha256": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b"
+    },
+    {
+      "directory": "supabase-postgres-best-practices",
+      "repository": "supabase/agent-skills",
+      "revision": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "path": "skills/supabase-postgres-best-practices",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices",
+      "filesVerified": 36,
+      "skillSha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855"
+    },
+    {
+      "directory": "sharp-edges",
+      "repository": "trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/sharp-edges/skills/sharp-edges",
+      "license": "CC-BY-SA-4.0",
+      "sourceUrl": "https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/sharp-edges/skills/sharp-edges",
+      "filesVerified": 19,
+      "skillSha256": "3b69a709c2f8f0cfcf57d40a3186e166f307865cc8ed924be4098e549a121e9c"
+    },
+    {
+      "directory": "better-auth-best-practices",
+      "repository": "better-auth/skills",
+      "revision": "20c9e88a5c007461a703f1c213572b073196113e",
+      "path": "better-auth/best-practices",
+      "license": "No root LICENSE at pinned revision",
+      "sourceUrl": "https://github.com/better-auth/skills/tree/20c9e88a5c007461a703f1c213572b073196113e/better-auth/best-practices",
+      "filesVerified": 1,
+      "skillSha256": "a5337f186300d187fea2c8f7af339e091afdd130d36c070d0a2dcb8ca04dd413"
+    },
+    {
+      "directory": "email-and-password-best-practices",
+      "repository": "better-auth/skills",
+      "revision": "20c9e88a5c007461a703f1c213572b073196113e",
+      "path": "better-auth/emailAndPassword",
+      "license": "No root LICENSE at pinned revision",
+      "sourceUrl": "https://github.com/better-auth/skills/tree/20c9e88a5c007461a703f1c213572b073196113e/better-auth/emailAndPassword",
+      "filesVerified": 1,
+      "skillSha256": "70591495def0161b5adec5c697dd7740b75e80b16526654beff51f5611098e0a"
+    },
+    {
+      "directory": "accessibility-engineering",
+      "repository": "addyosmani/agent-skills",
+      "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/accessibility-engineering",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/accessibility-engineering",
+      "filesVerified": 3,
+      "skillSha256": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe"
+    },
+    {
+      "directory": "observability-and-instrumentation",
+      "repository": "addyosmani/agent-skills",
+      "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/observability-and-instrumentation",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/observability-and-instrumentation",
+      "filesVerified": 2,
+      "skillSha256": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc"
+    }
+  ]
+}

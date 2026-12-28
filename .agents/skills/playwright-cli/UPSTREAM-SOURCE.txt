@@ -1,0 +1,2 @@
+Source: https://github.com/microsoft/playwright-cli/tree/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skills/playwright-cli
+License: Apache-2.0

@@ -1,0 +1,59 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # Bộ test dựng PostgreSQL tạm bằng tests/db/with-pg.sh (tự dò phiên bản cài sẵn trên runner).
+      - name: Cài gói PostgreSQL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql postgresql-client
+          ls /usr/lib/postgresql/
+      - run: npm run format:check
+      - run: npm run lint
+      - name: Kiểm tra TypeScript
+        run: npm run typecheck
+      - name: Kiểm thử đơn vị
+        run: npm run test:unit
+      - name: Kiểm tra ràng buộc cơ sở dữ liệu
+        run: npm run test:db
+      - name: Kiểm thử tích hợp API và PostgreSQL
+        run: npm run test:int
+      - run: npm run build
+      - run: npm run test:smoke
+      - name: Kiểm tra giao diện và luồng thao tác trên Chrome
+        run: npm run test:browser
+        timeout-minutes: 10
+      - name: Chuẩn bị Firefox và WebKit
+        run: npx --no-install playwright install --with-deps firefox webkit
+      - name: Kiểm tra tương tác cảm ứng và đo hiệu năng
+        timeout-minutes: 5
+        run: |
+          result=0
+          for browser in chrome firefox webkit; do
+            npm run test:engines -- "$browser" || result=1
+          done
+          exit "$result"
+      - name: Lưu báo cáo giao diện kể cả khi kiểm tra thất bại
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-reports
+          path: .next/browser-artifacts/*.json
+          retention-days: 7
+          if-no-files-found: warn

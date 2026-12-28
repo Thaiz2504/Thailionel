@@ -1,0 +1,123 @@
+.schedule,
+.schedule * {
+  min-width: 0;
+}
+.schedule {
+  overflow-wrap: anywhere;
+}
+.day-strip,
+.route-tools {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.day-strip {
+  overflow-x: auto;
+  padding: 0.35rem 0.2rem 0.75rem;
+  scroll-snap-type: x proximity;
+}
+.day-strip button.secondary {
+  display: grid;
+  gap: 0.15rem;
+  flex: none;
+  scroll-snap-align: start;
+  margin: 0;
+}
+.day-strip button[aria-pressed='true'] {
+  background: #006998;
+  color: white;
+  border-color: #006998;
+}
+.day-strip small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.route-tools {
+  flex-wrap: wrap;
+  margin: 0.4rem 0;
+}
+.schedule .route-tools :is(a, button),
+.place-map > a {
+  margin: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.route-tools a,
+.place-map > a {
+  font-weight: 600;
+  color: #00658c;
+}
+.route-empty,
+.route-form {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.route-form > div:first-of-type {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.75rem;
+}
+.route-form :is(select, input) {
+  width: 100%;
+  font-size: max(1rem, 16px);
+  min-height: 48px;
+}
+.stop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stop-list li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+  gap: 0.5rem;
+}
+.stop-list time {
+  color: #00658c;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.stop-list h3,
+.stop-list p,
+.route-empty p {
+  margin: 0 0 0.4rem;
+}
+.place-map iframe {
+  width: 100%;
+  border: 0;
+  height: clamp(14rem, 33vh, 22rem);
+  border-radius: 12px;
+}
+.invite-code {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  margin: 0.85rem 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.invite-code canvas {
+  width: min(100%, 240px) !important;
+  height: auto !important;
+}
+.invite-code p {
+  margin: 0;
+  max-width: 34rem;
+}
+@media (max-width: 34rem) {
+  .stop-list li {
+    grid-template-columns: 1fr;
+  }
+  .schedule .add-stop {
+    width: 100%;
+  }
+  .route-form > div:first-of-type {
+    grid-template-columns: 1fr;
+  }
+}

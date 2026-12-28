@@ -1,0 +1,79 @@
+.state {
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.heading > div {
+  min-width: 0;
+}
+.heading h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.heading p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.skeleton {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.skeleton span {
+  display: block;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--bg);
+}
+.skeleton span:nth-child(2) {
+  width: 82%;
+}
+.skeleton span:last-child {
+  width: 56%;
+}
+.recovery {
+  margin-top: 24px;
+}
+.recovery button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 8px 0 0;
+}
+@media (max-width: 24rem) {
+  .heading {
+    flex-direction: column;
+  }
+  .recovery button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (forced-colors: active) {
+  .icon {
+    outline: 1px solid CanvasText;
+  }
+  .skeleton span {
+    border-bottom: 1px solid GrayText;
+  }
+}

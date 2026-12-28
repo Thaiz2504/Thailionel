@@ -1,0 +1,25 @@
+name: Đề xuất cải thiện
+description: Đề xuất thay đổi trải nghiệm hoặc chức năng
+title: '[Đề xuất]: '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề cần giải quyết
+      description: Ai đang gặp khó khăn và trong tình huống nào?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Đề xuất
+      description: Mô tả kết quả bạn muốn đạt được.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Phương án khác đã cân nhắc
+    validations:
+      required: false

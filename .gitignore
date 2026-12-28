@@ -1,0 +1,26 @@
+node_modules/
+.next/
+.taste-skill/
+.private-backups/
+.private-tools/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.DS_Store
+.impeccable/shots/
+
+# Local secrets and exports
+.env.*
+!.env.example
+!.env.migration.example
+*.dump
+*.pem
+*.key
+*.log
+*.pfx
+.vercel/
+coverage/
+.eslintcache

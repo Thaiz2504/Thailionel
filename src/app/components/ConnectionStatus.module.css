@@ -1,0 +1,27 @@
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px max(var(--site-gutter), calc((100% - var(--site-width)) / 2 + var(--site-gutter)));
+  background: var(--sand);
+  color: var(--fg);
+  border-bottom: 1px solid var(--sand-line);
+}
+.note[data-connection='restored'] {
+  background: var(--soft);
+  border-color: var(--control-border);
+}
+.note svg {
+  flex: none;
+  margin-top: 3px;
+}
+.note p {
+  margin: 0;
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 48rem) {
+  .note {
+    padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+  }
+}

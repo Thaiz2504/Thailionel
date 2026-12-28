@@ -1,0 +1,2591 @@
+{
+ "start": "2026-12-26T15:38:08.123Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-26T15:41:33.111Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 73,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-26T15:45:21.742Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 72,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-26T16:04:14.512Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 70,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:3215/",
+  "root": null,
+  "kind": "software",
+  "category": "Lên lịch du lịch nhóm",
+  "primary": "Tạo kèo",
+  "rounds": 3,
+  "start": "2026-12-26T15:38:08.123Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "4d7af515a49a7875:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "4d7af515a49a7875",
+ "page": "http://127.0.0.1:3215/",
+ "found": {
+  "fails": [
+   {
+    "check": "flush",
+    "where": "footer.travel-footer.closing > div.footer-shore > svg:nth-of-type(1)",
+    "msg": "its first line sits 0px under the top edge of footer.travel-footer.closing, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing > div.footer-shore > svg:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "article#idea-coast-weekend > div.idea-body > div.idea-card-bottom > a \"Lên kèo\"",
+    "msg": "one button style (soft, fill #e7f3fa, outline #c8dde9) in 3 heights: 44, 48, 51px (\"Lên kèo\" 51px, \"Phát video nền\" 44px)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "article#idea-coast-weekend > div.idea-body > div.idea-card-bottom > a \"Lên kèo\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#finder-title \"Tìm chuyến đi\"",
+    "msg": "\"Tìm chuyến đi\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"Khám phá điểm đến\", \"Phim ngắn bên bờ biển\", \"Chọn điểm đến theo sở th\", \"Mời bạn bè\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#finder-title \"Tìm chuyến đi\""
+    ]
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\"",
+    "msg": "3 actions in the hero (\"Phát video nền\", \"Tạo kèo\", \"Xem phim\"); at most 2",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-actions"
+    ],
+    "wheres": [
+     "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "footer.travel-footer.closing > div.footer-main.wrap > div > a.brand.footer-brand \"Chốt Kèo .\"",
+    "msg": "left edge at 76px, 4px off the page margin at 72px (32 elements, like p)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing > div.footer-main.wrap > div > a.brand.footer-brand \"Chốt Kèo .\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#kham-pha / section#phim-chuyen-di",
+    "msg": "120px between these sections, +67% against the median 72px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#kham-pha / section#phim-chuyen-di"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hoi-dap / main#main-content > section.departure-banner",
+    "msg": "141px between these sections, +94% against the median 73px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#hoi-dap / main#main-content > section.departure-banner"
+    ]
+   },
+   {
+    "check": "motion-layer",
+    "where": "html[data-motion]",
+    "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+    "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "motion-layer"
+    ],
+    "wheres": [
+     "html[data-motion]"
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#phim-chuyen-di \"Phim ngắn bên bờ biển\"",
+    "msg": "the section is 571px tall (0.63 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 479px of it and 257px of the next section, its heading \"Chọn điểm đến theo sở thích\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#phim-chuyen-di \"Phim ngắn bên bờ biển\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "main#main-content > section.mood-section.section-shell \"Chọn điểm đến theo sở thích\"",
+    "msg": "the section is 548px tall (0.61 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 456px of it and 280px of the next section, its heading \"Lên kèo trong 4 bước\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "main#main-content > section.mood-section.section-shell \"Chọn điểm đến theo sở thích\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\"",
+    "msg": "the section is 196px tall (0.2 screens), 704px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+    "msg": "the section is 395px tall (0.4 screens), 505px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+    "msg": "the section is 423px tall (0.5 screens), 477px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 5 more like it: \"Rủ bạn bè chọn ngày điTạ\", \"Khám phá điểm đếnTheo ti\", \"Chọn điểm đến theo sở th\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+     "#hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#cach-hoat-dong \"Lên kèo trong 4 bước01Mời bạn bèĐặt tên \"",
+    "msg": "the section starts at 4019px, 419px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#cach-hoat-dong \"Lên kèo trong 4 bước01Mời bạn bèĐặt tên \"",
+     "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#kham-pha \"Khám phá điểm đếnTheo tiếng sóngNhững ý \"",
+    "msg": "the section starts at 1240px, 340px below the screen grid (1 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#kham-pha \"Khám phá điểm đếnTheo tiếng sóngNhững ý \"",
+     "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+    "msg": "the section starts at 5162px, 238px above the screen grid (6 x 900px): sections start on whole screens (and 6 more like it: \"Chốt Kèo.Cùng chọn ngày,\", \"Chọn điểm đến theo sở th\", \"Hỏi đáp về Chốt KèoBạn b\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+    "msg": "the screen at scroll 5120px (the top of section 8) shows 395px of section 9 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+    "msg": "the screen at scroll 4667px (the top of section 7) shows 331px of section 7 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+     "#hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#steps-title \"Lên kèo trong 4 bước\"",
+    "msg": "the screen at scroll 3399px (the top of section 5) shows 280px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 7 more like it: scroll 2756px, scroll 4019px, scroll 3600px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#steps-title \"Lên kèo trong 4 bước\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\"",
+    "msg": "a <search> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "h2#discovery-title \"Khám phá điểm đến\"",
+    "msg": "headings of two sections show whole on one screen at 23 of 103 scroll positions (22.3%; at scroll 400, 450, 500, 550px), here with \"Tìm chuyến đi\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "h2#discovery-title \"Khám phá điểm đến\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.site-header.nav \"Chốt Kèo.Khám pháCách hoạt độngHỏi đápKè\"",
+    "msg": "the nav's content runs 0px from the left and 0px from the right: the page's container starts at 72px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.site-header.nav \"Chốt Kèo.Khám pháCách hoạt độngHỏi đápKè\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+    "msg": "the content of section 8 runs 0px from the left and 0px from the right: the page's container starts at 72px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 3 more like it: \"Chốt Kèo.Cùng chọn ngày,\", \"Phát video nềnLên lịch d\", \"Chốt Kèo.Khám pháCách ho\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip-link \"Đến nội dung chính\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip-link \"Đến nội dung chính\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.page \"Phát video nềnLên lịch du lịchcùng hội b\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 18 more like it: main#main-content > section.escape-hero > div.hero-media-layer, main#main-content > section.escape-hero > div.hero-video-frame, \"Phát video nền\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.page \"Phát video nềnLên lịch du lịchcùng hội b\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h2#steps-title \"Lên kèo trong 4 bước\"",
+    "msg": "the h2 starts 677px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h2#steps-title \"Lên kèo trong 4 bước\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-social > span \"Bạn bè tham gia bằng liên kết mời, không\"",
+    "msg": "1 text block starts on a left line at x 155, 83px from the container's left: text starts on the container's left, or on one split line (x 622, 732, 842) (and 5 more like it: x 144, \"Rủ bạn bè chọn ngày đi\", \"Tìm chuyến đi\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.escape-hero-inner.wrap > div.escape-copy > div.escape-social > span \"Bạn bè tham gia bằng liên kết mời, không\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-lime \"Cần một khoảng thởĐổi deadline lấy màu x\"",
+    "msg": "a box over half the container wide runs 72-721px, not on the container's lines at 72-1368px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-lime \"Cần một khoảng thởĐổi deadline lấy màu x\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-peach \"Thèm chút vitamin seaĐể sóng cuốn muộn p\"",
+    "msg": "a box over half the container wide runs 72-721px, not on the container's lines at 72-1368px (and 3 more like it: \"Muốn một điều mớiĐổi góc\", input#idea-search, \"0:14\") (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-peach \"Thèm chút vitamin seaĐể sóng cuốn muộn p\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "footer.travel-footer.closing > div.footer-main.wrap \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+    "msg": "a row of 3 items: its first item starts at 72px, the container's left line at 0px; its last item ends at 1368px, the container's right line at 1440px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing > div.footer-main.wrap \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.departure-banner > div.departure-content.section-shell \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+    "msg": "the split does not run edge to edge on the container: its left column starts at 72px, the container's left at 0px; its right column ends at 1368px, the container's right at 1440px (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.departure-banner > div.departure-content.section-shell \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+    ]
+   },
+   {
+    "check": "flush",
+    "where": "section.mood-section.section-shell > div.mood-playground > div.mood-result > div.mood-ticket-empty \"Hôm nay cả nhóm muốn đi đâu? Mỗi vé gợi \"",
+    "msg": "its last line sits 0px above the lower edge of section.mood-section.section-shell, where the ground changes to section#cach-hoat-dong",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell > div.mood-playground > div.mood-result > div.mood-ticket-empty \"Hôm nay cả nhóm muốn đi đâu? Mỗi vé gợi \""
+    ]
+   },
+   {
+    "check": "flush",
+    "where": "section#cach-hoat-dong > div.story-collage > div.story-photo-main > img \"img: Thuyền nhỏ len giữa những hòn đảo x\"",
+    "msg": "its first line sits 0px under the top edge of section#cach-hoat-dong, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "section#cach-hoat-dong > div.story-collage > div.story-photo-main > img \"img: Thuyền nhỏ len giữa những hòn đảo x\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "button.back-to-top",
+    "msg": "sits on top of the text \"Chọn một tấm vé để nhận gợi ý. Chọn lại \" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "button.back-to-top"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "search#trip-finder \"Tìm chuyến đi\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "search#trip-finder \"Tìm chuyến đi\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\"",
+    "msg": "one button style (soft, fill #e7f3fa, outline #c8dde9) with labels in 3 sizes: 13, 14, 16px (\"Xem phim\", \"Phát video nền\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.journey-steps > article:nth-of-type(1) > span.step-top > b \"01\"",
+    "msg": "left edge at 32.5px, 14.5px off the page margin at 18px (60 elements, like svg); 3 more in this section off the grid too (b at 31px, b at 31.5px, b at 31px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.journey-steps > article:nth-of-type(1) > span.step-top > b \"01\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#trip-finder h2 \"Tìm chuyến đi\"",
+    "msg": "starts at x 140.1; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#trip-finder h2 \"Tìm chuyến đi\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#kham-pha h3 \"Mang mùa hè đi cùng\"",
+    "msg": "starts at x 96.6; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#kham-pha h3 \"Mang mùa hè đi cùng\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#kham-pha p \"Một chút nắng, một chút biển, th\"",
+    "msg": "starts at x 96.6; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#kham-pha p \"Một chút nắng, một chút biển, th\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#kham-pha h3 \"Đi đâu cũng được, cùng nhau là đ\"",
+    "msg": "starts at x 980; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#kham-pha h3 \"Đi đâu cũng được, cùng nhau là đ\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#kham-pha p \"Một ngày đổi góc nhìn, gom thêm \"",
+    "msg": "starts at x 980; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#kham-pha p \"Một ngày đổi góc nhìn, gom thêm \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.mood-section.section-shell p \"Chọn một tấm vé để nhận gợi ý. C\"",
+    "msg": "starts at x 906.1; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell p \"Chọn một tấm vé để nhận gợi ý. C\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.mood-section.section-shell h3 \"Hôm nay cả nhóm muốn đi đâu?\"",
+    "msg": "starts at x 801.9; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell h3 \"Hôm nay cả nhóm muốn đi đâu?\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong h2 \"Lên kèo trong 4 bước\"",
+    "msg": "starts at x 748.8; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong h2 \"Lên kèo trong 4 bước\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong h3 \"Mời bạn bè\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong h3 \"Mời bạn bè\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong p \"Đặt tên chuyến đi rồi gửi liên k\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong p \"Đặt tên chuyến đi rồi gửi liên k\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong h3 \"Chọn ngày rảnh\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong h3 \"Chọn ngày rảnh\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong p \"Mỗi người chọn ngày rảnh. Cả hội\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong p \"Mỗi người chọn ngày rảnh. Cả hội\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong h3 \"Chốt lịch trình\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong h3 \"Chốt lịch trình\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong p \"Xác nhận ai sẽ đi, thêm giờ hẹn \"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong p \"Xác nhận ai sẽ đi, thêm giờ hẹn \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong h3 \"Chia chi phí\"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong h3 \"Chia chi phí\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#cach-hoat-dong p \"Đặt hạn mức, lưu hóa đơn và đối \"",
+    "msg": "starts at x 811; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#cach-hoat-dong p \"Đặt hạn mức, lưu hóa đơn và đối \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.travel-footer.closing nav \"Khám pháÝ tưởng chuyến điCách ho\"",
+    "msg": "starts at x 615.3; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing nav \"Khám pháÝ tưởng chuyến điCách ho\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.travel-footer.closing nav \"Chuyến điKèo của tôi Hồ sơ cá nh\"",
+    "msg": "starts at x 1018.9; the lines are 72 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing nav \"Chuyến điKèo của tôi Hồ sơ cá nh\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "footer.travel-footer.closing svg",
+    "msg": "ends at x 92; the right line is 1368",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "footer.travel-footer.closing svg"
+    ]
+   },
+   {
+    "check": "lines",
+    "where": "page",
+    "msg": "headings and leads start on 3 lines (x 72, 140.1, 748.8); the page has 72 and one split line",
+    "fix": "put the block on the .wrap lines or the grid columns",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "lines"
+    ],
+    "wheres": [
+     "page"
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\"",
+    "msg": "786px tall; one screen under the nav is 808px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\"",
+    "msg": "framed, 61px of #phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\"",
+    "msg": "571px tall; one screen under the nav is 808px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\"",
+    "msg": "framed, 76px of section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+    "msg": "548px tall; one screen under the nav is 808px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+    "msg": "548px, 0.68 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+    "msg": "framed, 188px of #cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\"",
+    "msg": "framed, 85px of #hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+    "msg": "462px tall; one screen under the nav is 808px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+    "msg": "462px, 0.57 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+    "msg": "framed, 345px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\"",
+    "msg": "starts at y 114, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.site-header.nav > nav.site-nav.wrap > a.brand \"Chốt Kèo .\"",
+    "msg": "the nav is lopsided: its first item starts 4px inside the content's edge (72px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "article#idea-coast-weekend > div.idea-body > h3 \"Mang mùa hè đi cùng\"",
+    "msg": "the card title \"Mang mùa hè đi cùng\" names no product, part, place or section (3 card titles like it) (and 2 more like it: \"Tắt deadline, bật thiên \", \"Đi đâu cũng được, cùng n\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.site-header.nav > nav.site-nav.wrap > div.nav-links > a.nav-trips \"Kèo của tôi\"",
+    "msg": "\"Kèo của tôi\" does not start with a verb (book, buy, try, start, get, see...) (and 7 more like it: \"Phát video nền\", \"Tạo kèo\", \"Xem phim\", \"Tìm ý tưởng\", ...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "section#kham-pha > div.more-ideas > button.secondary \"Khám phá thêm 3 ý tưởng\"",
+    "msg": "\"Khám phá thêm 3 ý tưởng\" is 6 words (1 to 5)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.site-header.nav > nav.site-nav.wrap > div.nav-links > a.nav-trips \"Kèo của tôi\"",
+    "msg": "2 labels for one target /trips: \"Kèo của tôi\", \"Tạo kèo\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.journey-steps > article:nth-of-type(1) > span.step-top > b \"01\"",
+    "msg": "two common left edges of one section 13px apart: 762px (4 elements, like this one) and 749px (5)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.footer-main.wrap > div > a.brand.footer-brand > span:nth-of-type(1)",
+    "msg": "left edge at 69.5px, 2.5px off the page margin at 72px (32 elements, like p)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "h2#finder-title \"Tìm chuyến đi\"",
+    "msg": "the section's heading starts at 140px, 68px off the page margin (72px), and no other section starts there",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#phim-chuyen-di / main#main-content > section.mood-section.section-shell",
+    "msg": "109px between these sections, +51% against the median 72px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "main#main-content > section.escape-hero > div.hero-media-layer > img.escape-hero-image \"travel-film.jpg\"",
+    "msg": "9 photographs in more than one look: lightness from 0.30 to 0.71; warm and cool photographs mixed (b* -7 to +5); the odd one out is travel-film.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#kham-pha \"Khám phá điểm đến\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Khám phá điểm đến\" 190, \"Hỏi đáp về Chốt Kèo\" 179); 86 words a screen across the page (743 words in 8.6 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "article#idea-forest-reset > div.idea-photo > img \"image\"",
+    "msg": "the photograph image is shown 9 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "section#phim-chuyen-di \"Phim ngắn bên bờ biển\"",
+    "msg": "4 sections are shorter than the screen, so the next one's heading or picture shows with them: \"Phim ngắn bên bờ biển\" is 571px of the 808px under the nav, and \"Chọn điểm đến theo sở thích\" shows below it (\"Chọn điểm đến theo s\", \"Lên kèo trong 4 bước\", \"Hỏi đáp về Chốt Kèo\")",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "a.skip-link \"Đến nội dung chính\"",
+    "msg": "the first Tab stop is \"Đến nội dung chính\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#cach-hoat-dong / section#hoi-dap",
+    "msg": "69px of air between the content of these two sections: 128-480px (64-600px WARN) (every gap out of the band at 1440px, top to bottom: 72px after \"Tìm chuyến đi Bạn mu\", 120px after \"Khám phá điểm đếnThe\", 109px after \"Phim ngắn bên bờ biể\", 98px after \"Chọn điểm đến theo s\", 69px after \"Lên kèo trong 4 bước\") (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "search#trip-finder / section#kham-pha",
+    "msg": "72px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main-content > section.mood-section.section-shell / section#cach-hoat-dong",
+    "msg": "98px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > section.mood-section.section-shell \"Chọn điểm đến theo sở thích\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#cach-hoat-dong \"Lên kèo trong 4 bước\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hoi-dap / main#main-content > section.departure-banner",
+    "msg": "uneven space at the edge of a band: 71px outside its edge, 46px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 152,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "flush",
+   "where": "footer.travel-footer.closing > div.footer-shore > svg:nth-of-type(1)",
+   "msg": "its first line sits 0px under the top edge of footer.travel-footer.closing, where the ground changes",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing > div.footer-shore > svg:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "article#idea-coast-weekend > div.idea-body > div.idea-card-bottom > a \"Lên kèo\"",
+   "msg": "one button style (soft, fill #e7f3fa, outline #c8dde9) in 3 heights: 44, 48, 51px (\"Lên kèo\" 51px, \"Phát video nền\" 44px)",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "article#idea-coast-weekend > div.idea-body > div.idea-card-bottom > a \"Lên kèo\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#finder-title \"Tìm chuyến đi\"",
+   "msg": "\"Tìm chuyến đi\" names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: \"Khám phá điểm đến\", \"Phim ngắn bên bờ biển\", \"Chọn điểm đến theo sở th\", \"Mời bạn bè\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#finder-title \"Tìm chuyến đi\""
+   ]
+  },
+  {
+   "check": "copy-actions",
+   "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\"",
+   "msg": "3 actions in the hero (\"Phát video nền\", \"Tạo kèo\", \"Xem phim\"); at most 2",
+   "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-actions"
+   ],
+   "wheres": [
+    "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "footer.travel-footer.closing > div.footer-main.wrap > div > a.brand.footer-brand \"Chốt Kèo .\"",
+   "msg": "left edge at 76px, 4px off the page margin at 72px (32 elements, like p)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing > div.footer-main.wrap > div > a.brand.footer-brand \"Chốt Kèo .\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#kham-pha / section#phim-chuyen-di",
+   "msg": "120px between these sections, +67% against the median 72px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#kham-pha / section#phim-chuyen-di"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#hoi-dap / main#main-content > section.departure-banner",
+   "msg": "141px between these sections, +94% against the median 73px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#hoi-dap / main#main-content > section.departure-banner"
+   ]
+  },
+  {
+   "check": "motion-layer",
+   "where": "html[data-motion]",
+   "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+   "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "motion-layer"
+   ],
+   "wheres": [
+    "html[data-motion]"
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#phim-chuyen-di \"Phim ngắn bên bờ biển\"",
+   "msg": "the section is 571px tall (0.63 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 479px of it and 257px of the next section, its heading \"Chọn điểm đến theo sở thích\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#phim-chuyen-di \"Phim ngắn bên bờ biển\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "main#main-content > section.mood-section.section-shell \"Chọn điểm đến theo sở thích\"",
+   "msg": "the section is 548px tall (0.61 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 456px of it and 280px of the next section, its heading \"Lên kèo trong 4 bước\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "main#main-content > section.mood-section.section-shell \"Chọn điểm đến theo sở thích\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\"",
+   "msg": "the section is 196px tall (0.2 screens), 704px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+   "msg": "the section is 395px tall (0.4 screens), 505px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+   "msg": "the section is 423px tall (0.5 screens), 477px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 5 more like it: \"Rủ bạn bè chọn ngày điTạ\", \"Khám phá điểm đếnTheo ti\", \"Chọn điểm đến theo sở th\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+    "#hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#cach-hoat-dong \"Lên kèo trong 4 bước01Mời bạn bèĐặt tên \"",
+   "msg": "the section starts at 4019px, 419px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#cach-hoat-dong \"Lên kèo trong 4 bước01Mời bạn bèĐặt tên \"",
+    "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#kham-pha \"Khám phá điểm đếnTheo tiếng sóngNhững ý \"",
+   "msg": "the section starts at 1240px, 340px below the screen grid (1 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#kham-pha \"Khám phá điểm đếnTheo tiếng sóngNhững ý \"",
+    "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+   "msg": "the section starts at 5162px, 238px above the screen grid (6 x 900px): sections start on whole screens (and 6 more like it: \"Chốt Kèo.Cùng chọn ngày,\", \"Chọn điểm đến theo sở th\", \"Hỏi đáp về Chốt KèoBạn b\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+   "msg": "the screen at scroll 5120px (the top of section 8) shows 395px of section 9 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+   "msg": "the screen at scroll 4667px (the top of section 7) shows 331px of section 7 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#hoi-dap \"Hỏi đáp về Chốt KèoBạn bè có cần đăng ký\"",
+    "#hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#steps-title \"Lên kèo trong 4 bước\"",
+   "msg": "the screen at scroll 3399px (the top of section 5) shows 280px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 7 more like it: scroll 2756px, scroll 4019px, scroll 3600px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#steps-title \"Lên kèo trong 4 bước\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\"",
+   "msg": "a <search> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "search#trip-finder \"Tìm chuyến đi Bạn muốn đi đâu?Tất cả trả\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "h2#discovery-title \"Khám phá điểm đến\"",
+   "msg": "headings of two sections show whole on one screen at 23 of 103 scroll positions (22.3%; at scroll 400, 450, 500, 550px), here with \"Tìm chuyến đi\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#discovery-title \"Khám phá điểm đến\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.site-header.nav \"Chốt Kèo.Khám pháCách hoạt độngHỏi đápKè\"",
+   "msg": "the nav's content runs 0px from the left and 0px from the right: the page's container starts at 72px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.site-header.nav \"Chốt Kèo.Khám pháCách hoạt độngHỏi đápKè\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+   "msg": "the content of section 8 runs 0px from the left and 0px from the right: the page's container starts at 72px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 3 more like it: \"Chốt Kèo.Cùng chọn ngày,\", \"Phát video nềnLên lịch d\", \"Chốt Kèo.Khám pháCách ho\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip-link \"Đến nội dung chính\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip-link \"Đến nội dung chính\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.page \"Phát video nềnLên lịch du lịchcùng hội b\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 18 more like it: main#main-content > section.escape-hero > div.hero-media-layer, main#main-content > section.escape-hero > div.hero-video-frame, \"Phát video nền\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.page \"Phát video nềnLên lịch du lịchcùng hội b\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h2#steps-title \"Lên kèo trong 4 bước\"",
+   "msg": "the h2 starts 677px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h2#steps-title \"Lên kèo trong 4 bước\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-social > span \"Bạn bè tham gia bằng liên kết mời, không\"",
+   "msg": "1 text block starts on a left line at x 155, 83px from the container's left: text starts on the container's left, or on one split line (x 622, 732, 842) (and 5 more like it: x 144, \"Rủ bạn bè chọn ngày đi\", \"Tìm chuyến đi\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.escape-hero-inner.wrap > div.escape-copy > div.escape-social > span \"Bạn bè tham gia bằng liên kết mời, không\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-lime \"Cần một khoảng thởĐổi deadline lấy màu x\"",
+   "msg": "a box over half the container wide runs 72-721px, not on the container's lines at 72-1368px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-lime \"Cần một khoảng thởĐổi deadline lấy màu x\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-peach \"Thèm chút vitamin seaĐể sóng cuốn muộn p\"",
+   "msg": "a box over half the container wide runs 72-721px, not on the container's lines at 72-1368px (and 3 more like it: \"Muốn một điều mớiĐổi góc\", input#idea-search, \"0:14\") (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell > div.mood-playground > div.mood-choices > button.mood-choice.mood-peach \"Thèm chút vitamin seaĐể sóng cuốn muộn p\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "footer.travel-footer.closing > div.footer-main.wrap \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \"",
+   "msg": "a row of 3 items: its first item starts at 72px, the container's left line at 0px; its last item ends at 1368px, the container's right line at 1440px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing > div.footer-main.wrap \"Chốt Kèo.Cùng chọn ngày, bình chọn điểm \""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.departure-banner > div.departure-content.section-shell \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \"",
+   "msg": "the split does not run edge to edge on the container: its left column starts at 72px, the container's left at 0px; its right column ends at 1368px, the container's right at 1440px (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.departure-banner > div.departure-content.section-shell \"Rủ bạn bè chọn ngày điTạo kèo Chỉ người \""
+   ]
+  },
+  {
+   "check": "flush",
+   "where": "section.mood-section.section-shell > div.mood-playground > div.mood-result > div.mood-ticket-empty \"Hôm nay cả nhóm muốn đi đâu? Mỗi vé gợi \"",
+   "msg": "its last line sits 0px above the lower edge of section.mood-section.section-shell, where the ground changes to section#cach-hoat-dong",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell > div.mood-playground > div.mood-result > div.mood-ticket-empty \"Hôm nay cả nhóm muốn đi đâu? Mỗi vé gợi \""
+   ]
+  },
+  {
+   "check": "flush",
+   "where": "section#cach-hoat-dong > div.story-collage > div.story-photo-main > img \"img: Thuyền nhỏ len giữa những hòn đảo x\"",
+   "msg": "its first line sits 0px under the top edge of section#cach-hoat-dong, where the ground changes",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "section#cach-hoat-dong > div.story-collage > div.story-photo-main > img \"img: Thuyền nhỏ len giữa những hòn đảo x\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "button.back-to-top",
+   "msg": "sits on top of the text \"Chọn một tấm vé để nhận gợi ý. Chọn lại \" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "button.back-to-top"
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "search#trip-finder \"Tìm chuyến đi\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "search#trip-finder \"Tìm chuyến đi\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\"",
+   "msg": "one button style (soft, fill #e7f3fa, outline #c8dde9) with labels in 3 sizes: 13, 14, 16px (\"Xem phim\", \"Phát video nền\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "div.escape-hero-inner.wrap > div.escape-copy > div.escape-action-row > button.hero-watch-film \"Xem phim\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.journey-steps > article:nth-of-type(1) > span.step-top > b \"01\"",
+   "msg": "left edge at 32.5px, 14.5px off the page margin at 18px (60 elements, like svg); 3 more in this section off the grid too (b at 31px, b at 31.5px, b at 31px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.journey-steps > article:nth-of-type(1) > span.step-top > b \"01\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#trip-finder h2 \"Tìm chuyến đi\"",
+   "msg": "starts at x 140.1; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#trip-finder h2 \"Tìm chuyến đi\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#kham-pha h3 \"Mang mùa hè đi cùng\"",
+   "msg": "starts at x 96.6; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#kham-pha h3 \"Mang mùa hè đi cùng\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#kham-pha p \"Một chút nắng, một chút biển, th\"",
+   "msg": "starts at x 96.6; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#kham-pha p \"Một chút nắng, một chút biển, th\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#kham-pha h3 \"Đi đâu cũng được, cùng nhau là đ\"",
+   "msg": "starts at x 980; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#kham-pha h3 \"Đi đâu cũng được, cùng nhau là đ\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#kham-pha p \"Một ngày đổi góc nhìn, gom thêm \"",
+   "msg": "starts at x 980; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#kham-pha p \"Một ngày đổi góc nhìn, gom thêm \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.mood-section.section-shell p \"Chọn một tấm vé để nhận gợi ý. C\"",
+   "msg": "starts at x 906.1; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell p \"Chọn một tấm vé để nhận gợi ý. C\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.mood-section.section-shell h3 \"Hôm nay cả nhóm muốn đi đâu?\"",
+   "msg": "starts at x 801.9; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell h3 \"Hôm nay cả nhóm muốn đi đâu?\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong h2 \"Lên kèo trong 4 bước\"",
+   "msg": "starts at x 748.8; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong h2 \"Lên kèo trong 4 bước\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong h3 \"Mời bạn bè\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong h3 \"Mời bạn bè\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong p \"Đặt tên chuyến đi rồi gửi liên k\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong p \"Đặt tên chuyến đi rồi gửi liên k\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong h3 \"Chọn ngày rảnh\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong h3 \"Chọn ngày rảnh\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong p \"Mỗi người chọn ngày rảnh. Cả hội\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong p \"Mỗi người chọn ngày rảnh. Cả hội\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong h3 \"Chốt lịch trình\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong h3 \"Chốt lịch trình\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong p \"Xác nhận ai sẽ đi, thêm giờ hẹn \"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong p \"Xác nhận ai sẽ đi, thêm giờ hẹn \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong h3 \"Chia chi phí\"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong h3 \"Chia chi phí\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#cach-hoat-dong p \"Đặt hạn mức, lưu hóa đơn và đối \"",
+   "msg": "starts at x 811; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#cach-hoat-dong p \"Đặt hạn mức, lưu hóa đơn và đối \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.travel-footer.closing nav \"Khám pháÝ tưởng chuyến điCách ho\"",
+   "msg": "starts at x 615.3; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing nav \"Khám pháÝ tưởng chuyến điCách ho\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.travel-footer.closing nav \"Chuyến điKèo của tôi Hồ sơ cá nh\"",
+   "msg": "starts at x 1018.9; the lines are 72 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing nav \"Chuyến điKèo của tôi Hồ sơ cá nh\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "footer.travel-footer.closing svg",
+   "msg": "ends at x 92; the right line is 1368",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "footer.travel-footer.closing svg"
+   ]
+  },
+  {
+   "check": "lines",
+   "where": "page",
+   "msg": "headings and leads start on 3 lines (x 72, 140.1, 748.8); the page has 72 and one split line",
+   "fix": "put the block on the .wrap lines or the grid columns",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "lines"
+   ],
+   "wheres": [
+    "page"
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\"",
+   "msg": "786px tall; one screen under the nav is 808px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\"",
+   "msg": "framed, 61px of #phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#kham-pha section.discovery-section.section-shell \"Khám phá điểm đếnTheo tiếng sóng\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\"",
+   "msg": "571px tall; one screen under the nav is 808px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\"",
+   "msg": "framed, 76px of section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#phim-chuyen-di section.travel-film-section.section-shell \"Phim ngắn bên bờ biểnDành 14 giâ\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+   "msg": "548px tall; one screen under the nav is 808px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+   "msg": "548px, 0.68 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \"",
+   "msg": "framed, 188px of #cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.mood-section.section-shell section.mood-section.section-shell \"Chọn điểm đến theo sở thíchChọn \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\"",
+   "msg": "framed, 85px of #hoi-dap section.faq-section.section-shell \"Hỏi đáp về Chốt KèoBạn bè có cần\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#cach-hoat-dong section.story-section.steps-section \"Lên kèo trong 4 bước01Mời bạn bè\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+   "msg": "462px tall; one screen under the nav is 808px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+   "msg": "462px, 0.57 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\"",
+   "msg": "framed, 345px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.departure-banner section.departure-banner \"Rủ bạn bè chọn ngày điTạo kèo Ch\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\"",
+   "msg": "starts at y 114, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.escape-hero section.escape-hero \"Phát video nềnLên lịch du lịchcù\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 20,
+ "at": "2026-12-26T16:04:14.514Z",
+ "openTold": true
+}

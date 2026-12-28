@@ -1,0 +1,163 @@
+.room-tools,
+.trip-inbox header,
+.inbox-tools,
+.inbox-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.room-tools {
+  margin-bottom: 0.75rem;
+}
+.trip-room .room-tools :is(.room-back, button) {
+  margin: 0;
+}
+.room-tools button {
+  min-height: 44px;
+}
+.room-tools .inbox-trigger {
+  padding: 0.45rem 0.7rem;
+  gap: 0.4rem;
+}
+.inbox-trigger > span:empty {
+  display: none;
+}
+.inbox-count {
+  background: #006899;
+  color: white;
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+body:has(.trip-inbox[open]) {
+  overflow: hidden;
+}
+.trip-inbox {
+  width: min(34rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+.trip-inbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+.trip-inbox::backdrop {
+  background: rgb(9 37 54 / 46%);
+}
+.trip-inbox header {
+  padding: 1rem 1.2rem 0.25rem;
+}
+.trip-inbox h2 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.trip-inbox header button,
+.trip-inbox .inbox-mark,
+.inbox-read {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.inbox-trip,
+.inbox-note {
+  font-size: 0.93rem;
+  color: var(--muted);
+  margin: 0;
+  padding: 0 1.2rem;
+  overflow-wrap: anywhere;
+}
+.inbox-trip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.inbox-tools {
+  padding: 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.trip-inbox .inbox-tools button {
+  font-size: 0.92rem;
+  padding: 0.5rem 0.6rem;
+}
+.trip-inbox .inbox-tools button[aria-pressed='true'] {
+  background: #006899;
+  color: white;
+}
+.inbox-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.inbox-scroll ol {
+  padding: 0;
+  margin: 0;
+}
+.inbox-scroll li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.inbox-scroll li[data-new='true'] {
+  background: #eaf8fe;
+  color: #15394d;
+  box-shadow: inset 3px 0 #0075ac;
+}
+.inbox-scroll li > svg,
+.inbox-empty {
+  color: #006899;
+}
+.inbox-scroll strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.inbox-scroll time {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.inbox-note {
+  padding: 0.8rem 1.2rem;
+  font-size: 0.86rem;
+}
+.inbox-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+@media (max-width: 30rem) {
+  .trip-inbox .inbox-tools button {
+    flex: auto;
+  }
+  .inbox-scroll li {
+    padding: 0.8rem;
+    gap: 0.55rem;
+  }
+  .room-tools .inbox-trigger {
+    font-size: 0.9rem;
+  }
+}
+@media (max-height: 30rem) {
+  .trip-inbox[open] {
+    display: block;
+    overflow: auto;
+  }
+  .inbox-scroll {
+    overflow: visible;
+  }
+}

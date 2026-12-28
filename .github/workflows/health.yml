@@ -1,0 +1,34 @@
+name: Theo dõi dịch vụ Chốt Kèo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions: {}
+
+jobs:
+  health:
+    if: ${{ vars.CK_PUBLIC_ORIGIN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      CK_PUBLIC_ORIGIN: ${{ vars.CK_PUBLIC_ORIGIN }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kiểm tra API và kết nối PostgreSQL
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const origin = process.env.CK_PUBLIC_ORIGIN;
+          const url = new URL(origin);
+          if (url.protocol !== 'https:' || url.origin !== origin) throw Error('CK_PUBLIC_ORIGIN cần origin HTTPS');
+          const start = performance.now();
+          const response = await fetch(new URL('/api/health', url), {
+            redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(15000)
+          });
+          const payload = await response.json().catch(() => null);
+          console.log(JSON.stringify({status: response.status, durationMs: Math.round(performance.now()-start)}));
+          if (response.status !== 200 || payload?.ok !== true) throw Error('Kiểm tra thất bại. Xem docs/production.md');
+          NODE

@@ -1,0 +1,48 @@
+name: Báo lỗi
+description: Báo lỗi có thể tái hiện trong Chốt Kèo
+title: '[Lỗi]: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Không gửi mật khẩu, token, thông tin cá nhân hoặc dữ liệu production. Dùng
+        [SECURITY.md](../../SECURITY.md) để báo cáo vấn đề bảo mật riêng tư.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi
+      description: Điều gì đã xảy ra?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Cách tái hiện
+      description: Các bước ngắn nhất để gặp lỗi.
+      placeholder: |
+        1. Mở…
+        2. Chọn…
+        3. Quan sát…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Môi trường
+      description: Trình duyệt, hệ điều hành và commit nếu biết.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Ảnh hoặc log đã loại thông tin nhạy cảm
+      render: text
+    validations:
+      required: false

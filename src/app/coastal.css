@@ -1,0 +1,1603 @@
+/* Manrope Variable 5.3.2, Fontsource, SIL OFL. Subsets served from this origin. */
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-vietnamese-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304,
+    U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --display: Manrope, 'Segoe UI', sans-serif;
+  --ocean-action: linear-gradient(106deg, #06436b, #00689a 60%, #00777d);
+  --ocean-hover: linear-gradient(106deg, #073955, #005882 60%, #006169);
+}
+body :is(h1, h2, h3, .brand, .auth-intro-title, .trip-link strong, .trips-summary dd, .ledger-amount) {
+  font-family: var(--display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+body .brand {
+  font-weight: 800;
+  letter-spacing: -0.038em;
+}
+body .page :is(h1, h2, h3) {
+  font-weight: 740;
+  line-height: 1.27;
+}
+/* Working pages use size and space for hierarchy; scenery keeps its display type. */
+body .page:not(:has(.journey-home, .auth-with-lamp)) :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+body .page:not(:has(.journey-home, .auth-with-lamp)) :is(h2, h3) {
+  line-height: 1.4;
+}
+body .page :is(input, select, textarea):user-invalid {
+  border-color: #b42318;
+  outline-color: #b42318;
+}
+body .page :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: #b42318;
+}
+body .page :is(input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+body .page :is(time, .trips-summary, .trip-metrics, .ledger-amount, .expense-total) {
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  body .page :is(input, select, textarea):user-invalid,
+  body .page :is(input, select, textarea)[aria-invalid='true'] {
+    border: 2px solid LinkText;
+  }
+  body :is(.room-nav, .mobile-navigation, .nav-links) a[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+body .page :is(h1, h2, h3, p, dt, dd) {
+  overflow-wrap: anywhere;
+}
+body :is(input, textarea)::placeholder {
+  color: #546b7b;
+  opacity: 1;
+}
+body :is(input, textarea) {
+  caret-color: currentColor;
+}
+body :is(.notice, .status-content, .access-main, .trip-room, .trips-workspace, .auth-main) a:not(.button) {
+  text-underline-offset: 0.2em;
+}
+body .page :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+body .page :is(.auth-with-lamp, .escape-hero, .departure-banner) :focus-visible {
+  outline-offset: 3px;
+}
+.escape-hero :focus-visible,
+.departure-banner :focus-visible {
+  outline-color: white;
+}
+body .page .app-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.app-feedback svg {
+  flex: none;
+  margin-top: 0.1em;
+}
+.app-feedback span {
+  min-width: 0;
+}
+.loading-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+}
+.loading-line::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid var(--control-border);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  border-radius: 50%;
+}
+@keyframes tide-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='active'] .loading-line::before {
+    animation: tide-turn 0.85s linear infinite;
+  }
+}
+
+/* Adapted from ThreeUI Community LumenCta and ModernToggle, MIT, Meng To.
+   Source paths, pinned revision and license are in docs/THREEUI-LICENSE.txt. */
+body
+  .page
+  :is(.access-form, .auth-card, #create-trip, .trip-room)
+  button[type='submit']:not(.danger, .secondary),
+body
+  .page
+  :is(
+    .escape-primary,
+    .story-copy > .button,
+    [id='save-profile'],
+    .schedule .add-stop,
+    .finance-form button:not([type='button']),
+    .receipt .save-receipt,
+    .film-text-play,
+    .idea-finder > button,
+    .departure-banner .button,
+    .trips-heading-actions > button:first-child,
+    .trips-empty button,
+    .auth-card .auth-submit
+  ) {
+  color: white;
+  background: var(--ocean-action);
+  border: 1px solid transparent;
+  box-shadow:
+    0 4px 14px rgb(9 81 118 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
+  text-decoration: none;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  body
+    .page
+    :is(
+      .escape-primary,
+      .story-copy > .button,
+      [id='save-profile'],
+      .schedule .add-stop,
+      .finance-form button:not([type='button']),
+      .receipt .save-receipt,
+      .film-text-play,
+      .idea-finder > button,
+      .departure-banner .button,
+      .auth-card .auth-submit,
+      .trips-heading-actions > button:first-child,
+      .trips-empty button,
+      .access-form button[type='submit'],
+      #create-trip button[type='submit'],
+      .trip-room button[type='submit']
+    ):not(.danger, .secondary, :disabled):hover {
+    background: var(--ocean-hover);
+  }
+}
+.modern-toggle {
+  position: relative;
+  width: 48px;
+  height: 27px;
+  flex: none;
+  border-radius: 999px;
+}
+.modern-toggle__track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #61798b;
+  box-shadow: inset 0 0 0 1px #090c1417;
+}
+.modern-toggle[data-on='true'] .modern-toggle__track {
+  background: var(--accent);
+}
+.modern-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  color: var(--accent);
+  box-shadow:
+    0 1px 1px #090c141a,
+    0 6px 14px -4px #090c1447;
+}
+.modern-toggle__thumb svg {
+  grid-area: 1/1;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.modern-toggle[data-on='true'] .modern-toggle__thumb {
+  transform: translateX(21px);
+}
+.modern-toggle[data-on='false'] [data-mark='check'],
+.modern-toggle[data-on='true'] [data-mark='dash'] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='active']:not([data-input='keyboard']) .modern-toggle__track {
+    transition: background-color 0.16s ease;
+  }
+  html[data-motion='active']:not([data-input='keyboard']) .modern-toggle__thumb {
+    transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  html[data-motion='active']:not([data-input='keyboard']) .modern-toggle__thumb svg {
+    transition:
+      opacity 0.12s ease,
+      transform 0.16s ease-out;
+  }
+}
+
+/* Keep the coast visible beyond the text, including when the movie is paused. */
+.journey-home .escape-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  min-height: calc(100svh - var(--site-header-height) - 1px);
+}
+.site-header .site-nav {
+  min-height: var(--site-header-height);
+  padding-block: 12px;
+}
+.escape-hero .escape-hero-inner {
+  padding-block: 96px 120px;
+}
+.escape-hero :is(.escape-hero-inner, .hero-bottom) {
+  padding-inline: max(var(--site-gutter), env(safe-area-inset-left))
+    max(var(--site-gutter), env(safe-area-inset-right));
+}
+.journey-home .escape-hero-shade {
+  background:
+    linear-gradient(92deg, #032439e8, #052b43b0 36%, #082e470e 83%),
+    linear-gradient(0deg, #03223899, transparent 45%);
+}
+.journey-home .escape-copy h1 {
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.13;
+  margin: 0 0 24px;
+}
+.escape-copy h1 span {
+  color: #9ae8ff;
+}
+.escape-copy > p:not(.eyebrow) {
+  max-width: 39ch;
+  color: #f5fcff;
+}
+.escape-copy .escape-social {
+  max-width: 42ch;
+  gap: 12px;
+  margin-top: 24px;
+}
+.journey-home .escape-action-row {
+  gap: 12px;
+}
+.journey-home .hero-watch-film {
+  color: var(--accent-hover);
+  background: var(--soft);
+  border: 1px solid var(--control-border);
+  padding: 8px 18px;
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 48px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .journey-home .hero-watch-film:hover:not(:disabled) {
+    background: #d8effc;
+    color: var(--accent-hover);
+  }
+}
+.journey-home .hero-bottom {
+  bottom: 30px;
+  justify-content: flex-start;
+}
+.journey-home .hero-bottom .hero-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  min-height: 44px;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  margin: 0;
+  border: 0;
+}
+.hero-scroll-hint svg:last-child {
+  color: #9ae8ff;
+}
+.hero-flight {
+  left: 53%;
+  bottom: 32px;
+  color: #9ae8ffbd;
+}
+.journey-home .hero-video-toggle {
+  background: var(--soft);
+  color: var(--accent-hover);
+  gap: 6px;
+  border-color: var(--control-border);
+}
+@media (hover: hover) and (pointer: fine) {
+  .journey-home .hero-video-toggle:hover:not(:disabled) {
+    background: #d6eeff;
+  }
+}
+.journey-home .finder-section {
+  margin-top: clamp(12px, 3vw, 48px);
+}
+.journey-home .finder-heading h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+}
+@media (width > 48rem) {
+  .escape-hero :is(.escape-hero-inner, .hero-bottom) {
+    padding-inline: var(--site-gutter);
+  }
+}
+@media (max-width: 48rem) {
+  :root {
+    --site-header-height: 72px;
+  }
+  .journey-home .escape-hero {
+    justify-content: space-between;
+  }
+  .journey-home .escape-hero-shade {
+    background: linear-gradient(180deg, #04284042, #05263ccb 32%, #062a42bb 74%, #031d30df);
+  }
+  .escape-hero .escape-hero-inner {
+    margin-block: auto;
+    padding-block: 86px 32px;
+  }
+  .journey-home .escape-copy h1 {
+    font-size: clamp(2.125rem, 9.7vw, 3.4rem);
+    margin-bottom: 18px;
+  }
+  .journey-home .hero-bottom {
+    position: static;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .journey-home .escape-action-row > :is(.escape-primary, .hero-watch-film) {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .journey-home .finder-heading {
+    flex-direction: row;
+    align-items: center;
+  }
+  .journey-home .finder-heading .finder-icon {
+    flex: none;
+  }
+  .page .trips-summary dt {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .trip-room .room-nav a {
+    font-size: 0.9375rem;
+    gap: 6px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 23rem) {
+  .journey-home .escape-action-row > :is(.escape-primary, .hero-watch-film) {
+    font-size: 0.9375rem;
+    padding-inline: 10px;
+  }
+  .journey-home .finder-heading .finder-icon {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .modern-toggle {
+    forced-color-adjust: none;
+  }
+  .modern-toggle__track {
+    background: Canvas;
+    border: 1px solid ButtonText;
+  }
+  .modern-toggle__thumb {
+    background: ButtonText;
+    color: Canvas;
+    border: 1px solid ButtonText;
+  }
+  .modern-toggle[data-on='true'] .modern-toggle__track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .modern-toggle[data-on='true'] .modern-toggle__thumb {
+    background: HighlightText;
+    border-color: HighlightText;
+    color: Highlight;
+  }
+}
+
+/* Keep search and the next trip in reach, even with a narrow keyboard. */
+.trips-workspace .trips-heading {
+  gap: 16px;
+  margin: 0;
+  align-items: center;
+}
+.trips-heading h1,
+.trip-list-heading h2,
+.trip-list-count p {
+  margin: 0;
+}
+.trips-workspace .trips-summary {
+  gap: 8px;
+  padding: 16px clamp(12px, 2vw, 28px);
+  margin: 20px 0 24px;
+  border: 1px solid #bfdfec;
+  border-radius: 16px;
+  background: #e7f6fb;
+}
+.trips-summary > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 3px;
+}
+.trips-summary dt {
+  color: #294f64;
+  text-wrap: balance;
+}
+.trips-workspace .trips-summary dd {
+  margin: 0;
+  color: #074d70;
+  font-weight: 720;
+}
+@media (min-width: 60rem) {
+  .trips-workspace .trips-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 24%;
+    background: #e7f6fb url('/images/sailing.svg') no-repeat right 5% bottom / auto 96%;
+  }
+}
+.trip-list-heading,
+.trip-list-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trip-list-count {
+  min-height: 44px;
+  margin-top: 4px;
+}
+.trip-list-count .text-button {
+  margin: 0;
+  min-height: 44px;
+  padding: 0 4px;
+}
+.page .refresh-trips {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--paper);
+  color: var(--accent);
+  flex: none;
+}
+.trip-list-filters .trip-search {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+.trip-list-filters .trip-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.trip-list-filters .trip-search input {
+  margin: 0;
+  padding-left: 38px;
+}
+.trip-list-panel #trip-results .item-list {
+  margin: 0;
+}
+#trip-results .item-list .trip-result-row {
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+#trip-results .trip-link {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  padding: 18px 6px;
+}
+#trip-results .trip-link :is(strong, .trip-dates) {
+  grid-column: 1;
+}
+#trip-results .trip-link .tag {
+  grid-area: 1 / 2;
+}
+#trip-results .trip-arrow {
+  background: transparent;
+  min-width: 20px;
+  height: 26px;
+}
+.trip-list-panel {
+  container-type: inline-size;
+}
+@container (max-width: 32rem) {
+  #trip-results .trip-link {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+  #trip-results .trip-link .tag {
+    grid-area: auto;
+  }
+  .trip-list-filters .trip-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 48rem) {
+  .trips-workspace .trips-summary {
+    padding-block: 12px;
+    margin: 16px 0;
+  }
+  .trips-summary > div {
+    text-align: center;
+    justify-content: flex-end;
+  }
+  .trips-workspace .trip-list-panel {
+    padding: 16px;
+  }
+  .trip-list-panel .trip-list-filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-top: 12px;
+  }
+  .trip-list-filters .trip-filter-toggle {
+    display: inline-flex;
+    min-width: var(--control-size-compact);
+    justify-content: center;
+    gap: 5px;
+    padding-inline: 12px;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .trip-list-filters .trip-filter-toggle[aria-expanded='true'] {
+    background: var(--navy);
+    color: white;
+  }
+  .trip-list-filters .trip-options[data-expanded='false'] {
+    display: none;
+  }
+  .trip-room .trip-hero {
+    position: relative;
+  }
+  .trip-room .trip-hero .refresh-trips {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+  }
+  .trip-room .trip-hero-top {
+    gap: 10px;
+  }
+  .trip-room .trip-hero-bottom {
+    margin-top: 12px;
+  }
+  .trip-room .trip-hero-meta {
+    gap: 8px;
+  }
+  .trip-room .trip-hero-content {
+    padding: 16px;
+  }
+  .trip-room .room-nav a {
+    min-height: 48px;
+    padding-block: 10px;
+  }
+  .trip-room .trip-metrics {
+    margin: 16px 0;
+  }
+  .trip-room .trip-metrics > div {
+    padding-block: 12px;
+  }
+  .journey-home .discovery-controls {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .journey-home .discovery-controls select {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 23rem) {
+  .trip-list-filters .trip-filter-toggle {
+    padding-inline: 8px;
+  }
+  .trip-list-filters .trip-filter-toggle svg {
+    display: none;
+  }
+  .trip-list-filters .trip-search input {
+    padding-right: 3px;
+  }
+  .journey-home .discovery-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='active'] .refresh-trips[aria-busy='true'] svg {
+    animation: tide-turn 0.9s linear infinite;
+  }
+  html[data-motion='active'] .trip-options[data-expanded='true'] {
+    animation: unfold-controls 0.15s ease-out;
+  }
+}
+@keyframes unfold-controls {
+  from {
+    opacity: 0.65;
+    transform: translateY(-4px);
+  }
+}
+
+.back-to-top[data-over-control]:not(:focus) {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 48rem) {
+  .journey-home .discovery-section .section-heading {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .journey-home .discovery-section .section-heading p {
+    margin: 0;
+  }
+  .journey-home .discovery-section .journey-ribbon {
+    gap: 0;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  .journey-home .discovery-section .journey-ribbon > :is(button, a) {
+    display: flex;
+    align-items: center;
+    border: 0;
+    border-bottom: 1px solid var(--control-border);
+    color: var(--navy);
+    background: transparent;
+    border-radius: 0;
+    padding: 10px 4px;
+    font-size: 1rem;
+    gap: 12px;
+    min-height: 50px;
+  }
+  .journey-home .journey-ribbon > :is(button, a) small {
+    display: none;
+  }
+  .journey-home .discovery-section .journey-ribbon > button[aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--accent-hover);
+  }
+  .journey-home .discovery-section .discovery-toolbar {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .journey-home .discovery-section .discovery-controls {
+    padding-top: 16px;
+  }
+  .journey-home .vibe-tabs {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-motion='active'] :is(.trip-arrow, .journey-ribbon > :is(button, a) > svg:last-child) {
+    transition: transform 0.18s cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+  html[data-motion='active']
+    :is(.trip-link:hover .trip-arrow, .journey-ribbon > :is(button, a):hover > svg:last-child) {
+    transform: translate(2px, -2px);
+  }
+}
+
+.trip-room .live-updates .live-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.trip-room .live-switch:has(input:focus-visible) .modern-toggle {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.trip-room .live-updates p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.trip-room .live-updates[data-state='offline'] p {
+  color: #884407;
+}
+@media (max-width: 48rem) {
+  .trip-room .live-switch {
+    flex: 1 1 100%;
+  }
+  .trip-room .live-updates {
+    gap: 2px;
+  }
+}
+
+.journey-home .film-editorial .film-text-play {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1rem;
+  gap: 8px;
+}
+.journey-home .journey-steps article {
+  background: transparent;
+  border: 0;
+  padding: 16px;
+}
+.journey-home .journey-steps h3 {
+  font-size: 1.15rem;
+  margin: 18px 0 6px;
+}
+.journey-home .journey-steps p {
+  margin: 0;
+  line-height: 1.6;
+}
+.journey-steps .step-top {
+  gap: 12px;
+  justify-content: start;
+}
+.journey-steps .step-top b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--accent);
+}
+.journey-steps .step-top::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed #80b5c9;
+}
+@media (max-width: 48rem) {
+  .journey-home .journey-steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .journey-home .journey-steps article {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 0 0 24px;
+  }
+  .journey-home .journey-steps article:last-child {
+    padding-bottom: 0;
+  }
+  .journey-home .step-top {
+    position: relative;
+    grid-row: 1 / 3;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .journey-home .step-top svg {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: var(--soft);
+    border-radius: 50%;
+  }
+  .journey-home .step-top::after {
+    border: 0;
+    border-left: 1px dashed #75a4ba;
+    margin-bottom: -18px;
+  }
+  .journey-home article:last-child .step-top::after {
+    display: none;
+  }
+  .journey-home .journey-steps h3 {
+    margin: 0;
+  }
+  .journey-home .journey-steps p {
+    max-width: 48ch;
+  }
+  .journey-home .steps-section .section-heading {
+    margin-bottom: 24px;
+  }
+}
+
+/* Scale rem typography without overriding the browser's preferred base size. */
+.text-size-setting {
+  display: none;
+}
+@media (min-width: 60rem) {
+  html {
+    font-size: clamp(106.25%, calc(93.75% + 0.22vw), 118.75%);
+  }
+  html[data-text-size='compact'] {
+    font-size: 100%;
+  }
+  html[data-text-size='large'] {
+    font-size: 125%;
+  }
+  :root {
+    --site-width: min(88rem, 1600px);
+  }
+  .journey-home .idea-body {
+    padding-inline: 1.3rem;
+  }
+  .journey-home .compare-idea {
+    margin-inline: 1.3rem;
+  }
+  .site-nav .nav-links {
+    font-size: 1rem;
+    gap: clamp(16px, 2vw, 36px);
+  }
+  .site-nav .nav-links a {
+    white-space: nowrap;
+  }
+  .site-header .mobile-navigation:not([hidden]) {
+    width: max(340px, 19rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .text-size-setting {
+    display: block;
+    padding: 0;
+    margin: 16px 0 8px;
+    min-width: 0;
+    border: 0;
+  }
+  .text-size-setting legend {
+    padding: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .text-size-setting > div {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    padding: 4px;
+    gap: 4px;
+    background: var(--soft);
+    border-radius: 14px;
+    margin-top: 8px;
+  }
+  .text-size-setting label {
+    position: relative;
+    display: block;
+    margin: 0;
+    cursor: pointer;
+  }
+  .text-size-setting input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .text-size-setting span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .text-size-setting input:checked + span {
+    background: var(--accent);
+    color: white;
+  }
+  .text-size-setting input:focus-visible + span {
+    outline: 3px solid var(--navy);
+    outline-offset: 1px;
+  }
+  .journey-home .escape-copy > p:not(.eyebrow) {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .journey-home
+    :is(
+      .escape-social,
+      .hero-scroll-hint,
+      .hero-video-toggle,
+      .vibe-tabs button,
+      .saved-filter,
+      .idea-finder label,
+      .discovery-controls label,
+      .idea-card-bottom a,
+      .compare-idea
+    ) {
+    font-size: 0.9375rem;
+  }
+  .page
+    :is(
+      .auth-hint,
+      .auth-switch,
+      .auth-forgot,
+      .small,
+      .password-match,
+      .tag,
+      .expense-filters legend,
+      .ledger-balance-value,
+      .trip-stages small,
+      .trip-metrics p > span
+    ) {
+    font-size: 0.875rem;
+  }
+  .page :is(.auth-form, .access-form, .trip-list-filters, #create-trip) label {
+    font-size: 0.9375rem;
+  }
+  .auth-with-lamp .auth-form :is(input, .password-reveal) {
+    font-size: 1rem;
+  }
+  .trip-room :is(.ledger-amount, .expense-total, .trip-metrics) {
+    font-variant-numeric: tabular-nums;
+  }
+  .trip-room :is(.ledger-amount, .expense-total strong) {
+    overflow-wrap: anywhere;
+  }
+  .trip-room .trip-hero-meta p {
+    line-height: 1.55;
+  }
+  .journey-home .hero-bottom {
+    bottom: 28px;
+  }
+  .journey-home .escape-hero-inner {
+    padding-block: 90px 110px;
+  }
+}
+@media (min-width: 60rem) and (max-width: 74rem) {
+  .site-nav .nav-links {
+    gap: 14px;
+    font-size: 0.925rem;
+  }
+  .site-nav .nav-trips {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .trip-list-panel .trip-options {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='active'] .text-size-setting span {
+    transition:
+      color 120ms ease-out,
+      background-color 120ms ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .text-size-setting input:checked + span {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Organizer's shared dates, kept separate from the editable poll draft. */
+.date-suggestions {
+  background: #eef8fc;
+  border: 1px solid var(--control-border);
+  border-radius: 14px;
+  padding: 4px 16px;
+  margin: 16px 0;
+}
+.date-suggestions summary {
+  color: var(--accent-hover);
+  font-weight: 650;
+  padding: 10px 0;
+  min-height: 48px;
+  cursor: pointer;
+}
+.date-suggestions summary svg {
+  vertical-align: -0.16em;
+  margin-right: 4px;
+}
+.date-suggestions ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.date-suggestions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-block: 14px;
+  border-top: 1px solid var(--control-border);
+}
+.date-suggestions li span {
+  display: block;
+  color: #11645e;
+  font-size: 0.9375rem;
+  margin-top: 4px;
+}
+.date-suggestions li button.secondary {
+  min-height: 44px;
+  margin: 0;
+  background: var(--paper);
+}
+.date-suggestions p[role='status'] {
+  padding: 12px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+@media (max-width: 36rem) {
+  .date-suggestions li button.secondary {
+    width: 100%;
+  }
+  .date-suggestions .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Shared spacing for the discovery page and actionable controls in trip rooms. */
+.journey-home {
+  --section-space: clamp(3rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--paper);
+}
+.journey-home > :is(section, search):not(.escape-hero, .departure-banner) {
+  margin-block: 0;
+  padding-block: calc(var(--section-space) / 2);
+}
+.journey-home > .escape-hero {
+  margin-block-end: 0;
+}
+.journey-home > .departure-banner {
+  margin-block-end: 0;
+}
+.journey-home .departure-content {
+  padding-block: calc(var(--section-space) / 2);
+}
+body:has(.journey-home) .footer-shore {
+  background: var(--paper);
+}
+.journey-home .finder-section {
+  display: block;
+  margin-top: 0;
+}
+.journey-home .idea-finder {
+  border-radius: 16px;
+  align-items: end;
+}
+.journey-home .idea-photo {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+.journey-home .idea-photo::after {
+  content: none;
+}
+.journey-home .idea-card {
+  border-radius: 16px;
+}
+.journey-home .idea-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.journey-home .idea-card-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  border-top-style: solid;
+}
+.journey-home .idea-card-bottom a {
+  justify-self: start;
+  min-height: var(--control-size);
+  padding: var(--control-padding-block) var(--control-padding-inline);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: var(--control-line-height);
+}
+.journey-home .finder-heading h2 {
+  font-size: clamp(1.75rem, 2.85vw, 2.65rem);
+}
+.journey-home .idea-finder :is(select, button[type='submit']) {
+  height: 3rem;
+  margin-block: 0;
+}
+.journey-home .finder-status:empty {
+  display: none;
+}
+.journey-home .section-heading {
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.journey-home :is(.section-heading, .story-copy, .faq-section, .film-editorial, .departure-content) h2 {
+  font-size: clamp(1.75rem, 2.85vw, 2.65rem);
+  line-height: 1.24;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+.journey-home h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  color: #02668f;
+}
+.journey-home .departure-content h2 em {
+  color: #91e1f4;
+}
+.journey-home :is(.idea-body, .story-copy, .section-heading, .faq-list, .film-editorial) p {
+  text-wrap: pretty;
+}
+.journey-home .mood-playground {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+.journey-home .mood-ticket-empty {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 16px;
+  background: #e0f3fa;
+  color: var(--navy);
+}
+.journey-home .ticket-empty-photo {
+  height: clamp(14rem, 24vw, 23rem);
+  border-radius: 0;
+}
+.journey-home .mood-ticket-empty h3 {
+  margin: 1.15rem 1.3rem 0.4rem;
+  font-size: 1.25rem;
+}
+.journey-home .mood-ticket-empty > span {
+  color: #304d60;
+  font-size: 1rem;
+  margin: 0 1.3rem 1.3rem;
+  max-width: none;
+}
+.journey-home .mood-choice,
+.journey-home .mood-ticket-result {
+  box-shadow: none;
+  border-radius: 16px;
+}
+.journey-home .story-section.steps-section {
+  background: transparent;
+  gap: clamp(1.75rem, 4vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  scroll-margin-top: 0;
+}
+.journey-home .story-collage {
+  height: clamp(27rem, 40vw, 35rem);
+}
+.journey-home .story-photo-main,
+.journey-home .story-photo-small {
+  aspect-ratio: auto;
+}
+.journey-home .story-copy h2 {
+  margin: 0 0 1.5rem;
+}
+.journey-home .story-copy .journey-steps {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.journey-home .story-copy .journey-steps article {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0 0 1.25rem;
+}
+.journey-home .story-copy .step-top {
+  grid-row: 1/3;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.journey-home .story-copy .step-top svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: var(--soft);
+  border-radius: 50%;
+}
+.journey-home .story-copy .step-top b {
+  font-size: 0.875rem;
+  color: #075779;
+}
+.journey-home .story-copy .step-top::after {
+  content: none;
+}
+.journey-home .story-copy .step-route {
+  position: relative;
+  flex: 1;
+  width: 2px;
+  min-height: 1rem;
+  margin-bottom: -0.9rem;
+  overflow: hidden;
+  background: #c7dfe9;
+}
+.journey-home .story-copy .step-route-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+}
+@media (forced-colors: active) {
+  .journey-home .story-copy .step-route-fill {
+    background: CanvasText;
+  }
+}
+.journey-home .story-copy article:last-child .step-top::after {
+  display: none;
+}
+.journey-home .story-copy .journey-steps h3 {
+  margin: 0;
+}
+.journey-home .story-copy .journey-steps p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.journey-home .story-copy > .button {
+  margin: 0 0 0 calc(44px + 1rem);
+}
+.journey-home .faq-section {
+  gap: clamp(1.5rem, 4vw, 4rem);
+  scroll-margin-top: 0;
+}
+.journey-home .faq-list details > p {
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  padding-inline: 0;
+  padding-bottom: 1.25rem;
+}
+.journey-home .faq-list summary {
+  font-size: 1rem;
+  line-height: 1.5;
+  gap: 1rem;
+}
+.journey-home .faq-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.journey-home .departure-content {
+  align-items: center;
+}
+.journey-home .departure-photo {
+  aspect-ratio: 2/1;
+}
+.page
+  :is(.account-home, .access-main, .auth-main, .trips-workspace, .trip-room, .status-content)
+  :is(input:not([type='checkbox'], [type='radio'], [type='hidden']), select, textarea) {
+  font-size: max(16px, 1rem);
+}
+.page
+  :is(.trip-room, .account-home, .access-main, .auth-main, .trips-workspace)
+  :is(button, .button, summary) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.page :is(.account-home, .trip-room, .access-main, .trips-workspace) :is(.panel, .notice, .stack, fieldset) {
+  min-inline-size: 0;
+}
+.page :is(.trip-room, .account-home, .trips-workspace, .access-main) :is(h2, h3, p, li, summary, label) {
+  overflow-wrap: anywhere;
+}
+.page :is(.receipt, .payout-box, .account-home, .trip-inbox, .finance-form, .schedule) :is(button, .button) {
+  border-radius: var(--control-radius);
+}
+.page .account-options button {
+  border-radius: 50%;
+}
+.page .trip-room :is(.app-feedback, .trip-anchor, .ledger-feedback):focus-visible {
+  outline-offset: 3px;
+}
+body
+  .page
+  :is(.trip-inbox, .account-home, .trip-room, .auth-main, .access-main)
+  :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+body .page .auth-card:has([data-lamp='on']) :focus-visible {
+  outline-color: #98e5ff;
+}
+body .page .trip-inbox {
+  color: var(--navy);
+}
+.page :is(.notice, .trip-inbox, .panel) :is(p, li) {
+  text-wrap: pretty;
+}
+@media (max-width: 48rem) {
+  .journey-home .story-section.steps-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+  .journey-home .story-collage {
+    height: clamp(10rem, 45vw, 16rem);
+  }
+  .journey-home .story-photo-main {
+    height: 100%;
+  }
+  .journey-home .story-photo-small {
+    margin-top: 1rem;
+    height: calc(100% - 1rem);
+  }
+  .journey-home .ticket-empty-photo {
+    height: clamp(11rem, 54vw, 16rem);
+  }
+  .journey-home .section-heading {
+    align-items: start;
+  }
+  .journey-home .faq-photo {
+    aspect-ratio: 2.8/1;
+    margin-top: 1rem;
+  }
+  .journey-home .departure-content {
+    align-items: start;
+  }
+  .page .trip-room :is(.route-tools, .account-actions, .finance-form > div, .actions) {
+    row-gap: 0.65rem;
+  }
+  .page :is(.trip-room, .trips-workspace, .account-home, .access-main) :is(button, .button) {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+  .page .account-home .account-options {
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 24rem) {
+  .page .trips-workspace .trips-heading-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .page .trips-workspace .trips-heading-actions > button:first-child {
+    grid-column: 1/-1;
+  }
+  .page .trips-workspace .trips-heading-actions > :is(button, a) {
+    padding-inline: 0.5rem;
+    margin: 0;
+  }
+  .page .account-home .account-options {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(button, .button):not(:disabled):active {
+    scale: 1;
+  }
+}
+
+@media (min-width: 60rem) {
+  body:has(.journey-home) {
+    --site-gutter: clamp(3.5rem, 5vw, 5rem);
+  }
+  .journey-home .section-heading {
+    align-items: flex-start;
+  }
+  .journey-home :is(.travel-film-section, .faq-section, .departure-content) {
+    align-items: start;
+  }
+}
+.journey-home .section-heading > p,
+.journey-home .idea-body p {
+  line-height: 1.6;
+}
+.journey-home .story-copy > .button {
+  min-height: 48px;
+}
+.journey-home .idea-body p {
+  text-wrap: pretty;
+}
+.journey-home .finder-heading .finder-icon {
+  flex-shrink: 0;
+}
+.journey-home .finder-heading h2 {
+  margin: 0;
+}
+.journey-home .idea-finder .finder-note {
+  color: #354e60;
+}
+/* Editorial splits share the same half-grid; application forms keep their own layout. */
+.journey-home
+  :is(
+    .travel-film-section,
+    .mood-playground,
+    .story-section.steps-section,
+    .faq-section,
+    .departure-content
+  ) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.journey-home .steps-section {
+  align-items: start;
+}
+@media (max-width: 48rem) {
+  .journey-home
+    :is(
+      .travel-film-section,
+      .mood-playground,
+      .story-section.steps-section,
+      .faq-section,
+      .departure-content
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+}
+.journey-home .finder-section .idea-finder {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.journey-home .ticket-empty-photo img {
+  object-position: center 54%;
+}
+.journey-home :is(.mood-ticket-empty, .ticket-result-body) p,
+.journey-home .ticket-smallprint {
+  color: #4c4c43;
+}
+.journey-home .mood-ticket-empty > span {
+  line-height: 1.6;
+  color: #304d60;
+}
+.journey-home .story-section.steps-section .story-copy > .button {
+  margin-top: 0.4rem;
+}
+@media (max-width: 48rem) {
+  .journey-home .finder-section .idea-finder {
+    gap: 1rem;
+  }
+  .journey-home .story-copy > .button {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+  .journey-home .idea-finder .finder-heading {
+    align-items: center;
+  }
+}
+
+.auth-hint .hint-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .auth-hint .hint-touch {
+    display: inline;
+  }
+  .auth-hint .hint-mouse {
+    display: none;
+  }
+}
+.page .trips-heading-actions {
+  align-items: stretch;
+}
+.page .trips-heading-actions > :is(a, button) {
+  margin: 0;
+  min-height: 48px;
+  line-height: 1.3;
+}
+@media (min-width: 24.01rem) and (max-width: 48rem) {
+  .page .trips-workspace .trips-heading-actions {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 8px;
+  }
+  .page .trips-workspace .trips-heading-actions > :is(a, button) {
+    font-size: 0.9375rem;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+}
+.journey-home .comparison-toolbar {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 0.5rem;
+}
+.journey-home .comparison-toolbar p {
+  flex: 1 1 8rem;
+}
+.journey-home .comparison-toolbar button {
+  margin: 0;
+}
+/* Same-role actions share geometry; icon controls retain the compact target. */
+.journey-home
+  :is(
+    .comparison-toolbar button,
+    .comparison-heading button,
+    .more-ideas button,
+    .film-text-play,
+    .hero-watch-film,
+    .escape-primary,
+    .story-copy > .button,
+    .departure-banner .button
+  ) {
+  min-height: var(--control-size);
+  padding-block: var(--control-padding-block);
+  border-radius: var(--control-radius);
+  font-size: 1rem;
+  line-height: var(--control-line-height);
+}
+.site-nav :is(.settings-trigger, .mobile-menu-toggle) {
+  min-width: var(--control-size-compact);
+  min-height: var(--control-size-compact);
+}
+.journey-home .group-budget-note {
+  font-size: 0.9rem;
+}
+.journey-home .discovery-section .section-heading {
+  margin-bottom: 1rem;
+}
+/* System colors keep ThreeUI actions and selected controls readable in Windows contrast themes. */
+@media (forced-colors: active) {
+  body .page :is(button, a.button) {
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    border: 1px solid ButtonText !important;
+    box-shadow: none !important;
+  }
+  body .page button:disabled {
+    color: GrayText !important;
+    border-color: GrayText !important;
+  }
+  body :is(button[aria-pressed='true'], button[role='switch'][aria-checked='true']) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}
+@media (max-width: 48rem) {
+  .journey-home .discovery-section .journey-ribbon {
+    margin: 1rem 0;
+  }
+  .journey-home .discovery-section .discovery-toolbar {
+    margin-block: 0.75rem;
+    gap: 0.6rem;
+  }
+  .journey-home .discovery-controls {
+    padding-top: 0.5rem;
+    row-gap: 0.75rem;
+  }
+  .journey-home .comparison-toolbar p {
+    font-size: 0.875rem;
+  }
+  .journey-home .comparison-toolbar button {
+    padding-inline: 0.65rem;
+  }
+  .journey-home .discovery-status {
+    margin-block: 1rem;
+  }
+}

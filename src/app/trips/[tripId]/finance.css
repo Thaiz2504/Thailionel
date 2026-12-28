@@ -1,0 +1,176 @@
+.trip-ledger .spending-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(107deg, #e6f7fc, var(--paper) 51%);
+}
+.spending-panel h2,
+.spending-panel h3,
+.spending-panel p,
+.recipient p {
+  margin: 0 0 0.5rem;
+}
+.spending-panel h2,
+.chart-heading h3 {
+  font-size: 1.15rem;
+}
+.spending-panel .spending-sum {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  color: #045882;
+}
+.budget-column progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 0.65rem;
+  margin: 0.8rem 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #c7e2ed;
+  --fill: #0079ac;
+}
+.budget-column progress::-webkit-progress-bar {
+  background: transparent;
+}
+.budget-column progress::-webkit-progress-value {
+  background: var(--fill);
+}
+.budget-column progress::-moz-progress-bar {
+  background: var(--fill);
+}
+.budget-column[data-limit='near'] progress {
+  --fill: #b9690a;
+}
+.budget-column[data-limit='over'] progress,
+.budget-column[data-limit='full'] progress {
+  --fill: #b53a2a;
+}
+.budget-column[data-limit='over'] > strong,
+.budget-column[data-limit='full'] > strong {
+  color: #a73024;
+}
+.budget-column .budget-open {
+  display: block;
+  margin-top: 1rem;
+}
+.chart-heading,
+.spending-bars li div,
+.finance-form > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.chart-heading select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+.spending-bars {
+  list-style: none;
+  padding: 0 0.5rem 0 0;
+  margin: 1rem 0 0;
+  max-height: 15rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.spending-bars li {
+  padding: 0.4rem 0 0.55rem;
+  overflow-wrap: anywhere;
+}
+.spending-bars li > span,
+.spending-bars i {
+  display: block;
+  height: 0.6rem;
+  border-radius: 1rem;
+}
+.spending-bars li > span {
+  margin-top: 0.45rem;
+  background: #e0edf4;
+}
+.spending-bars i {
+  min-width: 3px;
+  background: #0079ac;
+}
+.spending-panel :is(button, input, select),
+.receipt :is(input, button, summary),
+.payout-box :is(button, input, summary),
+.recipient button {
+  min-height: 44px;
+  max-width: 100%;
+}
+.finance-form > div {
+  justify-content: flex-start;
+  margin-top: 0.75rem;
+}
+.finance-form input,
+.receipt input,
+.chart-heading select {
+  font-size: max(16px, 1rem);
+  min-width: 0;
+}
+.finance-form label {
+  display: block;
+  margin: 0.7rem 0;
+}
+.receipt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.75rem 0;
+}
+.receipt,
+.payout-box,
+.recipient {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 0.5rem 0;
+}
+.receipt summary,
+.payout-box summary {
+  padding-block: 0.65rem;
+  cursor: pointer;
+  color: #00618a;
+  font-weight: 600;
+}
+.receipt button,
+.payout-box button,
+.recipient button {
+  margin: 0.5rem 0.4rem 0.5rem 0;
+}
+.recipient {
+  padding: 1rem;
+  border-left: 3px solid #0082ab;
+  background: #e8f7fc;
+  color: #123e57;
+}
+.recipient b {
+  display: block;
+  user-select: all;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 48rem) {
+  .trip-ledger .spending-panel {
+    grid-template-columns: minmax(0, 1fr);
+    background: linear-gradient(175deg, #e6f7fc, var(--paper) 55%);
+  }
+  .chart-column {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .finance-form > div button {
+    flex: auto;
+  }
+}
+@media (forced-colors: active) {
+  .spending-bars i {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
