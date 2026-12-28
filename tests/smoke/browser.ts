@@ -100,6 +100,7 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const app = 'http://127.0.0.1:' + (server.address() as { port: number }).port;
 const profile = mkdtempSync(join(tmpdir(), 'chot-keo-browser-'));
+let chromeLog = '';
 const chrome = spawn(
   chromePath,
   [
@@ -110,8 +111,12 @@ const chrome = spawn(
     '--user-data-dir=' + profile,
     'about:blank',
   ],
-  { windowsHide: true, stdio: 'ignore' },
+  { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] },
 );
+chrome.stderr?.on('data', (chunk) => {
+  chromeLog = (chromeLog + chunk).slice(-4000);
+});
+console.log(`Chrome executable: ${chromePath}`);
 let socket: WebSocket | undefined;
 try {
   for (let i = 0; i < 100; i++) {
@@ -130,8 +135,12 @@ try {
       port = parseChromeDebuggingPort(readFileSync(debuggingPortPath, 'utf8'));
     }
     if (port !== undefined) break;
-    if (chrome.exitCode !== null) throw new Error('Trình duyệt đã thoát với mã ' + chrome.exitCode);
-    if (i === 99) throw new Error('Chrome không khởi động cổng DevTools.');
+    if (chrome.exitCode !== null) {
+      throw new Error(`Chrome (${chromePath}) đã thoát với mã ${chrome.exitCode}. ${chromeLog.slice(-4000)}`);
+    }
+    if (i === 99) {
+      throw new Error(`Chrome (${chromePath}) không mở cổng DevTools. ${chromeLog.slice(-4000)}`);
+    }
     await pause(100);
   }
   assert.ok(port, 'Chrome không ghi cổng DevTools hợp lệ.');
