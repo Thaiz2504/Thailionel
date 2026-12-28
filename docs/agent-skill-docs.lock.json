@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "updatedOn": "2026-12-28",
+  "documents": [
+    {
+      "path": "accessibility-engineering/SKILL.md",
+      "sha256": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe"
+    },
+    {
+      "path": "better-auth-best-practices/SKILL.md",
+      "sha256": "a5337f186300d187fea2c8f7af339e091afdd130d36c070d0a2dcb8ca04dd413"
+    },
+    {
+      "path": "composition-patterns/SKILL.md",
+      "sha256": "bb3fd3c7778f65e40abcdb4eebac909ea563e72ad30dd7fa28e655c45d64113b"
+    },
+    {
+      "path": "design-taste-frontend/SKILL.md",
+      "sha256": "2cb456935a57f7a0aed72e473be4c3965dbc5e9ca31910803d541b9dc47a4823"
+    },
+    {
+      "path": "design-taste-frontend/subskills/brand-mark/SKILL.md",
+      "sha256": "bcebe24bf2ce1e6900b28555383fc1815f99c2b7f62dd37b27e5f46eceb03406"
+    },
+    {
+      "path": "design-taste-frontend/subskills/character/SKILL.md",
+      "sha256": "061de81f6120e5a783ffd6f6af404aad86a18cf37101ab1bb598b21b298a3392"
+    },
+    {
+      "path": "design-taste-frontend/subskills/data-picture/SKILL.md",
+      "sha256": "31e3ce55dbb4816bc1f1d807764725a036e56f00ade603dfd28e3062a45ed232"
+    },
+    {
+      "path": "design-taste-frontend/subskills/illustrate/SKILL.md",
+      "sha256": "abe10a9c54c72269611fb891b42f62e540ee99148d9572b0b5327b747122fbb5"
+    },
+    {
+      "path": "design-taste-frontend/subskills/image-direction/SKILL.md",
+      "sha256": "5fc6c7ba4906228641f61ddb258af5e579aaa913603cf121a4f0cded8435b408"
+    },
+    {
+      "path": "design-taste-frontend/subskills/index/SKILL.md",
+      "sha256": "68b6e5c8359a37ccdec4b16de5adc79e567b4b209d4d0ced62b0719377a84e0d"
+    },
+    {
+      "path": "design-taste-frontend/subskills/mascot/SKILL.md",
+      "sha256": "e078f8d00f7e8ade6074e4ae98ebf15a1cf01ff59fa35c7d843769484753a09a"
+    },
+    {
+      "path": "design-taste-frontend/subskills/objects/SKILL.md",
+      "sha256": "8e30cabb0421e8d0869b942b3e574accaa4164d5b2a569394f665a0ddb8290ce"
+    },
+    {
+      "path": "design-taste-frontend/subskills/operations/SKILL.md",
+      "sha256": "fe91f171d7b388cdf3c5e4e7480394d66cd946d9013c8b048e2b4bc597d7e6cb"
+    },
+    {
+      "path": "design-taste-frontend/subskills/photographic/SKILL.md",
+      "sha256": "2f75848c8ed9f4e2d8d72620410cbdfb5fa89bbc3a0252499bfac9e0d492b986"
+    },
+    {
+      "path": "design-taste-frontend/subskills/print/SKILL.md",
+      "sha256": "e22ef2b77a9f3c30c6a90c26d9971316ec78ea96b9d4873c085206489c25baf4"
+    },
+    {
+      "path": "design-taste-frontend/subskills/signal/SKILL.md",
+      "sha256": "f7993750f17a0359790636eca740ffe698aba376e5fb098987e757436ba5f868"
+    },
+    {
+      "path": "design-taste-frontend/subskills/space/SKILL.md",
+      "sha256": "75ddabe38c3843f89e65365b4f911bc351e654721cd5501eb63f6d263c5aa594"
+    },
+    {
+      "path": "design-taste-frontend/subskills/type/SKILL.md",
+      "sha256": "47d995924c685157ad046570830bbf7ee45107578d50f76934ecc63772f86317"
+    },
+    {
+      "path": "design-taste-frontend/subskills/workspace/SKILL.md",
+      "sha256": "02cd2bb47142d31e552a7e36b69a36c6c13ff245f7e1bc4869d2b97ece55c5e5"
+    },
+    {
+      "path": "email-and-password-best-practices/SKILL.md",
+      "sha256": "70591495def0161b5adec5c697dd7740b75e80b16526654beff51f5611098e0a"
+    },
+    {
+      "path": "emil-design-eng/SKILL.md",
+      "sha256": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
+    },
+    {
+      "path": "gsap-core/SKILL.md",
+      "sha256": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
+    },
+    {
+      "path": "gsap-frameworks/SKILL.md",
+      "sha256": "842d9d3659ec3ddc8abbdc524708f8facf81f468ac25d0577f48c759c4fa31e6"
+    },
+    {
+      "path": "gsap-performance/SKILL.md",
+      "sha256": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
+    },
+    {
+      "path": "gsap-plugins/SKILL.md",
+      "sha256": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
+    },
+    {
+      "path": "gsap-react/SKILL.md",
+      "sha256": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
+    },
+    {
+      "path": "gsap-scrolltrigger/SKILL.md",
+      "sha256": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
+    },
+    {
+      "path": "gsap-timeline/SKILL.md",
+      "sha256": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
+    },
+    {
+      "path": "gsap-utils/SKILL.md",
+      "sha256": "1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba"
+    },
+    {
+      "path": "impeccable/SKILL.md",
+      "sha256": "097481471d48ad6576686fdc9e59001777a6979cdf833d0a76a6be3bc709786e"
+    },
+    {
+      "path": "improve-animations/SKILL.md",
+      "sha256": "1c309fd599718e051e81649e497fbea8101bdb0b3cbdd76db8ad637d9005d73c"
+    },
+    {
+      "path": "mobile-native/SKILL.md",
+      "sha256": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
+    },
+    {
+      "path": "observability-and-instrumentation/SKILL.md",
+      "sha256": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc"
+    },
+    {
+      "path": "playwright-cli/SKILL.md",
+      "sha256": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b"
+    },
+    {
+      "path": "react-best-practices/SKILL.md",
+      "sha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5"
+    },
+    {
+      "path": "sharp-edges/SKILL.md",
+      "sha256": "3b69a709c2f8f0cfcf57d40a3186e166f307865cc8ed924be4098e549a121e9c"
+    },
+    {
+      "path": "supabase-postgres-best-practices/SKILL.md",
+      "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855"
+    },
+    {
+      "path": "systematic-debugging/SKILL.md",
+      "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+    },
+    {
+      "path": "test-driven-development/SKILL.md",
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+    },
+    {
+      "path": "unslop/SKILL.md",
+      "sha256": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf"
+    },
+    {
+      "path": "verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+    }
+  ]
+}

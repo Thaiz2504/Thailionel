@@ -22,11 +22,24 @@ type SkillLock = {
   skills: LockedSkill[];
 };
 
+type SkillDocument = {
+  path: string;
+  sha256: string;
+};
+
+type SkillDocumentLock = {
+  schema: number;
+  updatedOn: string;
+  documents: SkillDocument[];
+};
+
 const root = resolve(process.cwd());
 const skillsRoot = join(root, '.agents', 'skills');
 const lockPath = join(root, 'docs', 'agent-skills.lock.json');
+const documentLockPath = join(root, 'docs', 'agent-skill-docs.lock.json');
 const failures: string[] = [];
 const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as SkillLock;
+const documentLock = JSON.parse(readFileSync(documentLockPath, 'utf8')) as SkillDocumentLock;
 
 function sourceFiles(directory: string): string[] {
   const files: string[] = [];
@@ -49,8 +62,27 @@ function normalizedSha256(path: string): string {
   return createHash('sha256').update(content, 'utf8').digest('hex');
 }
 
+function skillDocuments(): string[] {
+  const documents: string[] = [];
+  const pending = [skillsRoot];
+  while (pending.length) {
+    const current = pending.pop()!;
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const path = join(current, entry.name);
+      if (entry.isDirectory()) pending.push(path);
+      else if (entry.isFile() && entry.name === 'SKILL.md') {
+        documents.push(path.slice(skillsRoot.length + 1).replaceAll('\\', '/'));
+      }
+    }
+  }
+  return documents.sort();
+}
+
 if (lock.schema !== 1 || lock.destination !== '.agents/skills') {
   failures.push('Unsupported skill lock schema or destination.');
+}
+if (documentLock.schema !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(documentLock.updatedOn)) {
+  failures.push('Unsupported skill document lock schema or date.');
 }
 for (const [field, value] of Object.entries({ installedOn: lock.installedOn, updatedOn: lock.updatedOn })) {
   if (value !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -117,11 +149,36 @@ for (const name of entries.keys()) {
   if (!directories.includes(name)) failures.push(`${name}: lock entry has no skill directory.`);
 }
 
+const discoveredDocuments = skillDocuments();
+const lockedDocuments = new Map<string, SkillDocument>();
+for (const document of documentLock.documents) {
+  if (lockedDocuments.has(document.path))
+    failures.push(`Duplicate skill document lock entry: ${document.path}`);
+  lockedDocuments.set(document.path, document);
+}
+for (const path of discoveredDocuments) {
+  const locked = lockedDocuments.get(path);
+  if (!locked) {
+    failures.push(`${path}: missing skill document lock entry.`);
+    continue;
+  }
+  if (!/^[a-f0-9]{64}$/.test(locked.sha256)) {
+    failures.push(`${path}: invalid skill document SHA-256.`);
+    continue;
+  }
+  if (normalizedSha256(join(skillsRoot, path)) !== locked.sha256) {
+    failures.push(`${path}: SKILL.md SHA-256 does not match the document lock.`);
+  }
+}
+for (const path of lockedDocuments.keys()) {
+  if (!discoveredDocuments.includes(path)) failures.push(`${path}: document lock entry has no SKILL.md.`);
+}
+
 if (failures.length) {
   for (const failure of failures) console.error(`FAIL ${failure}`);
   process.exitCode = 1;
 } else {
   console.log(
-    `Validated ${directories.length} pinned skill bundles, frontmatter files, source counts, and SHA-256 hashes.`,
+    `Validated ${directories.length} pinned skill bundles and ${discoveredDocuments.length} skill documents, including nested subskills.`,
   );
 }

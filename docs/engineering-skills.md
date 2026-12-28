@@ -74,7 +74,7 @@ Log HTTP hiện là JSON có request ID trả trong header, route được chu�
 | GSAP | Đối chiếu cả tám skill với commit nguồn; nội dung không đổi, thêm khóa SHA/file count cho provenance. |
 | Impeccable, Unslop | Đồng bộ về commit nguồn đã pin; giữ license và attribution riêng. Bỏ hook Claude-only khỏi Taste frontmatter trong bản Codex; gate vẫn chạy thủ công theo hướng dẫn. |
 
-Upstream Emil đã gộp ba skill cũ vào `improve-animations`; danh mục không giữ bản sao lỗi thời. Hiện có 26 skill, mỗi thư mục đều có một entry trong lockfile.
+Upstream Emil đã gộp ba skill cũ vào `improve-animations`; danh mục không giữ bản sao lỗi thời. Có 26 bundle ở cấp thư mục và 41 tệp `SKILL.md` được Codex nhận diện, gồm 15 subskill của Taste. `agent-skills.lock.json` khóa nguồn cho từng bundle; `agent-skill-docs.lock.json` khóa hash của mọi tệp `SKILL.md`, kể cả subskill lồng bên trong.
 
 ## Phạm vi của 26 thư mục kỹ năng
 
