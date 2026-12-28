@@ -1,3 +1,7 @@
+export function chromeSandboxArgs(platform: NodeJS.Platform, isCI: boolean): string[] {
+  return platform === 'linux' && isCI ? ['--no-sandbox'] : [];
+}
+
 export function parseChromeDebuggingPort(contents: string): number | undefined {
   const lineEnd = contents.indexOf('\n');
   if (lineEnd < 0) return undefined;

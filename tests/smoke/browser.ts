@@ -7,7 +7,7 @@ import { createServer, request } from 'node:http';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { parseChromeDebuggingPort } from './chrome-debugging-port.ts';
+import { chromeSandboxArgs, parseChromeDebuggingPort } from './chrome-debugging-port.ts';
 import { enumerateDays, formatDay, formatMoney, isWeekend, shiftDay } from '../../src/lib/trip-ui.ts';
 import { draftKey } from '../../src/lib/form-draft.ts';
 import { base, tripId, start, end, state, trip, fixture } from './browser-fixture.ts';
@@ -107,6 +107,7 @@ const chrome = spawn(
     '--headless',
     '--disable-gpu',
     '--no-first-run',
+    ...chromeSandboxArgs(process.platform, process.env.CI === 'true'),
     '--remote-debugging-port=0',
     '--user-data-dir=' + profile,
     'about:blank',
